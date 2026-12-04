@@ -1,6 +1,6 @@
 # 紫微斗数：网页读盘指引
 
-版本 1.2.0。本文件供只能读文本的 AI 聊天使用，是规则资料，不是一次排盘结果。已安装工具的宿主应使用原 Skill。
+版本 1.3.0。本文件供只能读文本的 AI 聊天使用，是规则资料，不是一次排盘结果。已安装工具的宿主应使用原 Skill。
 
 来源为本仓库的维护文档，按 AGPL-3.0-only 分发；第三方资料归属沿用 [NOTICE](https://github.com/endview/metaphysics-skill-true-solar/blob/main/NOTICE.md)。
 
@@ -88,6 +88,77 @@ primary_claim_id 指向 traditional_interpretation 主张，主张必须有 dire
 
 ---
 
+<!-- source: skills/analyze-ziwei/references/career-reading.md -->
+
+# 事业：先分清用户在问哪件事
+
+本文件是项目编写的比较程序，不是古籍组合断语。单星词义沿用知识卡原出处；宫星合读仍须列出具体事实、竞争读法与适用条件。没有来源的“某两星同宫必然升职”不得进入规则库。程序负责绑定事实，模型负责有界解释，二者都不能获知现实中的隐藏决定。
+
+## 问题焦点
+
+助手从原话识别焦点，在冻结前设置 interpretation.focus，不要求用户选择英文枚举。问题确有歧义且会影响读法时只补问一项；用户只要概览就保留 domain-only 路径。不要靠关键词匹配直接决定行动。
+
+| focus | 判断什么 | 先读什么 |
+|---|---|---|
+| role_fit | 项目牵头、人员管理或两种岗位职责如何区分 | 官禄与关系，命身为背景，财帛保留执行读法。 |
+| formal_authority | 加活是否证明正式晋升、批复或任命 | 分开盘面职责主题与现实审批；盘不能证明组织已经决定，主答 unknown。 |
+| delivery_balance | 亲自交付还是协调资源、分工与验收 | 官禄与财帛对读，命身为背景，确认授权和接手条件。 |
+| environment_choice | 岗内调整还是换组织／地点 | 官禄、迁移与具体协作条件；不指定城市吉凶或录取。 |
+| stage_priority | 所选大限／流年相对原局多了什么 | 本命背景 → 大限映射 → 流年映射，逐层区分四化。 |
+
+本版深化仅启用 career。旧的关系、迁移、资源和 general 域维持原路径。focus 可省略，v1.2 的 domain-only 调用仍可用；省略不代表工具已经完成问题细分。
+
+## 关系取证
+
+以原生 relations 的 target、opposite 和两组三合位置为准，按 index 查实际宫名。字段 wealth 和 career 在这里是三合关系键名，不一定指财帛或官禄。所选焦点的主宫、辅宫及命身事实分别标角色，不因多取几颗星就增加可信度。
+
+knowledge 在深化模式返回 evidence：包括冻结焦点、备选解释、每个候选组的实际值和 JSON Pointer，以及明确的时间层。主张只引用该集合里的精确路径，不能以整个 origin、decadal 或 yearly 对象作唯一论据。星曜引用包含它的庙旺与四化实际字段；无相关规则时可转录事实，不自行发明断语。
+
+本宫主星为空时，evidence 明确记录空数组。可阅读对宫和三合的实际星曜，但须说明是参考何宫，不能把它们改写成本宫有星。不要假定空宫一定不利，也不凭空安星。
+
+## 异层四化与候选覆盖
+
+本命星曜所在宫位固定。大限／流年宫位映射作用于这些原局索引，不能替换原局宫名。生年四化和各阶段 transformations 分列；同一星本命化禄、大限化忌时，指出两条引用和各自作用层，不合成一句吉凶相抵。
+
+主星与其四化属于同一条解释链，三合与其重复字段也不是独立复核。不把相同主题重复计分。年运结论至少引当前年运的宫位映射或四化，不能只用原局词义填满。
+
+每个实际不同的候选事实组都须在主答覆盖。可以共用解释，但不能只挑支持结论的一组。方向相反、任一关键候选未知时，主答 unknown，倾向分省略或为 null；0 只表示资料够用而支持反对相当。组内多个等价参数不当成多张独立支持票。
+
+## 深化草稿
+
+继续使用 v1.2 的 answer。深化模式下，每条 traditional_interpretation 另有 ziwei_evidence：
+
+```json
+{
+  "candidates": [
+    {
+      "group_id": "knowledge返回的实际group_id",
+      "layer": "origin",
+      "direction": "mixed",
+      "card_refs": ["knowledge返回的卡片ID@版本"]
+    }
+  ]
+}
+```
+
+card_refs 与该主张的 knowledge_card_refs 一致。每组至少引用其 question 规则卡，字典卡只能补充，不能独自支撑主判断。basis_refs 使用这些卡的 fact_requirements，不手工拼路径；同时写具体 counter_reading 和 conditions。阶段主答的 layer 必须与所问层一致。primary_claim_id 指向的主张覆盖全部候选组。
+
+formal_authority 的 unknown 表示“不能由盘判断正式决定”，不是暗示不会晋升。现实通知可通过 observe 记录，行动另引用观察，不把现实审批写成传统盘面预测。字段检查不能判定文章是否对题，仍按下面样例审阅论证。
+
+## 同一张合成盘的三问
+
+样例来自开发仓库的合成输入，不是咨询资料或预测效果。其官禄宫廉贞、天府、文曲化忌；命身在紫微；财帛武曲化禄、天相。下列“统筹、资源管理、执行”分别采用既有单星卡的短主题，合读只是项目编者的条件式讨论，不是新古诀。
+
+**牵头还是管人（role_fit）：** 更值得先谈清项目牵头的范围，而不是直接把统筹主题当成人员管理权。官禄与命身的相关主题可以一起讨论职责，财帛仍保留亲自抓执行的读法。若实际岗位有招人、考核与培养责任，再按这些职责比较；盘不能证明个人胜任或应获头衔。
+
+**加活是不是已经获批升职（formal_authority）：** 无法据此认定。盘面职责主题不能区分“已经批准”与“尚未批准”；请核实决定人、评审条件和生效安排。这个问题不给倾向分，也不把化权当任命记录。
+
+**亲自交付还是协调资源（delivery_balance）：** 在确有授权和接手人的前提下，可先试将一项交付交给他人、自己把关资源和验收，而不是一下停掉亲自交付。这里比较官禄的资源责任与财帛的执行主题；没有接手人时，短期建议会改变，不推定用户已有下属。
+
+以上三段需要不同论证。遮掉题干后，读者应能说出它分别解决的是责任形式、组织事实还是工作分工；只改标题不算完成。若关键事实不在盘面，必须撤回对应解释。
+
+---
+
 <!-- source: skills/analyze-ziwei/references/domain-map.md -->
 
 # 十二宫领域地图
@@ -116,6 +187,8 @@ primary_claim_id 指向 traditional_interpretation 主张，主张必须有 dire
 ### 事业
 
 以官禄宫为目标，结合其三方四正，并读取命宫/身宫、迁移宫和财帛宫中与工作角色及资源方式直接相关的结构。财帛内容使用 `finance-habits` 配置。
+
+同为事业也要区分命题：职责适配优先官禄与命身，交付分工优先官禄与财帛，环境选择才重点对读迁移；正式授权须独立的现实来源，盘不能证明批准。阶段问题要引用对应大限或流年。可选 focus 的完整取证规则见 [career-reading.md](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-ziwei/references/career-reading.md)。
 
 ### 关系中的用户自身模式
 
@@ -304,6 +377,8 @@ V1 不使用小限、流月、流日或流时，不以任何变体绕过该限�
 
 ## 1. 固定范围
 
+事业窄问题先按 [career-reading.md](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-ziwei/references/career-reading.md)识别职责适配、正式授权、交付分工、环境选择或阶段重心，再冻结可选 focus。不能只因同属事业就使用同一套论证。用户要概览时仍允许 domain-only，不强拆二选一。
+
 先明确领域、时间层和用户期待的产出。V1 只处理本命、大限与流年，只回答事业、关系中的用户自身模式、迁移环境或阶段主轴；财务、田宅、疾厄只转译为相应的行为与规划主题。超出 V1 的时间层、领域或技法不自行扩展。
 
 ## 2. 建立输入链
@@ -327,6 +402,8 @@ V1 不使用小限、流月、流日或流时，不以任何变体绕过该限�
 ```
 
 若仅有单星、单宫、单一四化或一句古诀，不输出领域结论。
+
+深化模式使用 knowledge.evidence 中的实际值与精确路径。relations 的关系键不等于实际宫名；空宫仍记空宫，参考对宫时保留实际出处。解释规则是项目编写的比较程序，星曜标签沿用原来源，不把它包装成已认证的古籍组合断语。
 
 ## 5. 构造正反证据
 
@@ -425,6 +502,8 @@ V1 不使用小限、流月、流日或流时，不以任何变体绕过该限�
 6. 判断差异是否会改变现实行动。
 
 只比较与当前问题有关的结构，避免为不相关星曜制造额外分支。
+
+在事业深化模式中，primary_claim_id 对应的主张使用 ziwei_evidence.candidates 逐组覆盖实际不同的事实盘。每组附 direction、layer 和该组规则卡引用。组内重复参数不会成为额外支持票；主答遗漏一组、借用别组卡或把本命冒作阶段证据均应拒绝。两组分别 supportive 与 cautionary，或关键组 unknown 时，主答 unknown，倾向分省略或 null。
 
 ## 不同 profile 或流派
 
@@ -863,3 +942,80 @@ For relationships, read the requested palace together with its three-direction/f
 The cards contain original concise abstractions, not source transcriptions. Sources support how a tradition describes a symbol, never real-world prediction validity. Each card includes source location, limitations and a counter-reading. Project additions are AGPL-3.0-only. Classical texts are public-domain content; no modern editorial text is copied. Modern iztro pages are cited for short conceptual labels only; their full text is not redistributed or relicensed.
 
 Reviewed 2026-09-06. Review is an engineering/source review, not independent empirical or human expert certification.
+
+The v1.3 career-rules.json file contains project-authored comparison procedures, not additional classical star-combination verdicts. Its authoritative guide is references/career-reading.md. Individual star and transformation labels still use cards.json and their existing sources. Rule binding, candidate coverage and layer checks certify reference integrity only; the authored examples are not measured model outputs or real-world prediction validation.
+
+---
+
+## 事业问题规则
+
+项目编写的比较程序，不是古籍组合断语或成功率模型。
+
+---
+
+### role_fit
+
+区分项目牵头、人员管理或两种实际工作方式，不用统筹主题替代授权事实。
+
+以官禄实际宫星及其三方四正为主，命身说明应对主题，财帛保留亲自执行与资源责任的竞争读法。分别说明哪些职责与盘面主题可联系；不能据此认定管理天赋、胜任能力或应当获得某个头衔。
+
+- 统筹主题也可能体现为资深执行、项目接口或资源保管，并不必然是人员管理。
+- 辅曜、庙旺、四化及候选差异可能削弱主星词典的第一种读法。
+- 招聘筛选、职业能力测验、他人任命决定、保证晋升。
+- 两种选项没有具体职责差别时，先问会改变选择的一项信息。
+- 关键候选给出相反建议时明确不可判，不评分。
+
+---
+
+### formal_authority
+
+区分职责增加与职级、任命、审批已经发生。
+
+把官禄等盘面结构限制在职责主题内。任命、薪酬审批和生效日期不是盘面可观察事实；问其是否已经获批时，传统解释的主判断必须是 unknown，不能用化权充当任命、化禄充当加薪。
+
+- 职责扩大可以先于晋升，也可以始终没有晋升；盘面不能区分组织是否已作决定。
+- 是否已批准、领导内心、正式职级、具体薪酬或生效日期。
+- 主答明确不可由盘判断；能改变现实判断的是可核实的审批、通知与评审安排。
+- 不为未知审批结果给倾向分或百分比。
+
+---
+
+### delivery_balance
+
+比较亲自交付与协调资源，讨论谁接手、谁验收和短期转换条件。
+
+将官禄工作结构与财帛的执行、资源责任对读，命身只作背景。对相同星曜主题分别说明它支持哪种分工；资源管理主题不等于应停止亲自交付，执行主题也不等于永远不能授权。
+
+- 没有授权、接手人或可验收交付时，转协调的现实前提未成立。
+- 同一结构可能支持既抓关键交付又协调接口，不能硬造纯管理与纯执行的终身标签。
+- 自动推定有下属、实际绩效、必然升职或必须辞职。
+- 没有现实分工资料时只给条件式比较，不补造可接手人员。
+- 关键候选反转就不作单向建议，不评分。
+
+---
+
+### environment_choice
+
+区分岗位内调整、换组织和地理迁移，比较具体机会的条件。
+
+对读官禄与迁移，再看实际相关的协作网络和命身背景。先说明变化的究竟是职责、组织还是地点；迁移主题不能直接推出应该离职、某公司录用或某城市更吉。
+
+- 外部主题可以通过跨组协作、客户接口或异地项目体现，不必然需要离职或搬家。
+- 机会成本、资格和已有支持网络可能改变盘面主题的可行性。
+- 具体城市唯一吉凶、录取结果、出行安全、他人隐蔽决定。
+- 没有实际备选环境时只讨论比较维度，不替用户虚构一个更好的工作。
+- 候选方向反转时不评分。
+
+---
+
+### stage_priority
+
+说明大限或流年相对本命多了什么，哪些变化真正影响当前工作的主判断。
+
+先固定本命宫星，再按实际宫位映射叠加大限和流年；同名星的生年四化、大限四化、流年四化逐层分开。只有来自当前阶段的明确事实才能支持阶段主答，不能只引本命来回答某年。
+
+- 异层化象不同不等于事实自相矛盾；它们处于不同时间层。
+- 主星与其四化、同一关系的多个字段不能按独立证据重复计票；层次叠加不自动增强吉凶。
+- 流月、流日、流时、具体事件日期、完整公历年结果或成功概率。
+- 只给本命而缺阶段层时不执行阶段解读。
+- 关键候选对阶段建议相反时明确不可判，不评分。

@@ -22,6 +22,8 @@ v1.2 的正式解释草稿增加 answer，见[回答要求](answer-guide.md)。a
 
 紫微解读的 method_inputs 另含 interpretation.domain，取 career、relationships、migration、resources 或 general。领域在执行前固定，knowledge 和 finalize 不能换领域；general 只用于用户实际要求的整体阶段阅读。
 
+v1.3 可在 career 域指定 interpretation.focus，见[事业取证协议](../skills/analyze-ziwei/references/career-reading.md)。助手先按原话识别焦点，冻结前传入，不能事后换 focus 来重算；省略则保留 v1.2 路径。深化模式的 knowledge.evidence 提供实际事实与精确路径；传统解释需附 ziwei_evidence 候选／层次／卡引用，answer 仍引用主要主张。阅读资料导出会保留 focus，网页侧只作读盘上下文，不伪造本地 proof。
+
 compute 后可用 reading_packet 导出问题、范围与缩减盘面，不重新计算。导出不含对象标签和原始出生记录，问题本身仍需检查个人信息。对无工具网页的后续解读不宣称本轮核验，见网页读盘说明。
 
 已确认真太阳时无需重复确认，但仍保留 user_declared；外部资料自报 tool_verified 不被包装器当成独立核验。紫微缺出生日期不能只凭八字反推；缺资料时该分支仍未完成。

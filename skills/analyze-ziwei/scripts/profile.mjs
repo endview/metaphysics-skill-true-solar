@@ -5,15 +5,17 @@ import {normalizeTimeContext} from './_runtime/time-context.mjs';
 import {exactKeys,verifyPackageSources,projectStandardClaims,buildStandardChild,validateStandardChild} from './_runtime/native-utils.mjs';
 import {preflightZiwei} from './engine/run.mjs';
 import {sha256Canonical} from './engine/canonical-json.mjs';
+import {validateFocus,selectCareerKnowledge,validateCareerDraft} from './career-reading.mjs';
 export const RULE_PROFILE='ziwei-verified-v1';
 export function prepareZiwei(input,c) {
   exactKeys(input,['native_input','interpretation']);
   if(c.analysis_scope!=='structural_review') {
     need(plain(input.interpretation),'INTERPRETATION_DOMAIN_REQUIRED');
-    exactKeys(input.interpretation,['domain']);
+    exactKeys(input.interpretation,['domain','focus']);
     need(['career','relationships','migration','resources','general'].includes(input.interpretation.domain),'INTERPRETATION_DOMAIN_REQUIRED');
   }
   need(['structural_review','traditional_structure','annual_cycle','multi_year_stage'].includes(c.analysis_scope),'UNSUPPORTED_ZIWEI_LAYER');
+  validateFocus(input,c);
   const pre=preflightZiwei(input.native_input);
   need(pre.ready,'INSUFFICIENT_TRUE_SOLAR_INPUT');
   // An uploaded string claiming tool_verified is not an executed reviewed converter.
@@ -77,9 +79,12 @@ export async function createProfile() {
     timeout_ms:20000,max_output_bytes:8388608,production_ready:false,
     preflight(input,c){try{prepareZiwei(input,c);return [];}catch(e){return [e.code||e.message];}},prepareInput:prepareZiwei,
     validateNative:validateZiweiNative,factDefinitions:ziweiFacts,projectClaims:projectStandardClaims,
-    validateDraft({draft,c}) {
+    claim_fields:['ziwei_evidence'],
+    selectKnowledge:(payload,c,options)=>selectCareerKnowledge(root,payload,c,options),
+    validateDraft({draft,c,t,payload,knowledge_cards}) {
       if(c.analysis_scope==='structural_review') need(draft.claims.every(x=>x.nature==='calculation_fact'),'INTERPRETATION_NOT_IMPLEMENTED');
       else need(draft.status!=='ok'||draft.claims.some(x=>x.nature==='traditional_interpretation'),'INTERPRETATION_REQUIRED');
+      validateCareerDraft({draft,c,t,payload,knowledge_cards});
     },
     buildChild({status,claims,payload,c,t}) {return buildStandardChild({status,claims,payload,c,t,
       uncertainty:['Single engine yields P1, not P2. True-solar selections are user-declared, not independently converted.','Retain every candidate; do not select by life events.'],

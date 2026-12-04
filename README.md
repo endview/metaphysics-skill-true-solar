@@ -6,7 +6,7 @@
 
 **[开始使用](docs/installation.md)** · [AI 网页读盘](docs/web-usage.md) · [看一个梅花示例](docs/examples.md) · [AI 维护导航](AGENTS.md)
 
-[![Release](https://img.shields.io/badge/release-v1.2-315b58)](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.2)
+[![Release](https://img.shields.io/badge/release-v1.3-315b58)](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.3)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-555)](LICENSE)
 
 ## 选一个方法
@@ -24,7 +24,9 @@
 
 **Gemini、ChatGPT、Claude 等网页聊天：** 使用 [web 目录](web/INSTRUCTIONS.md)的单文件规则，附上已有盘面即可读盘。无执行工具时不假装已经排盘；资料不够只问缺项。上传规则不代表平台原生安装了 Skill。
 
-**[下载 v1.2](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.2)**，或直接使用仓库中的网页文件。本地 Skill ZIP 也可[自行构建](docs/development.md)，源码版本为 1.2.0。跨宿主说明依据公开目录约定整理，不代表逐产品认证。
+**[下载 v1.3](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.3)**，或直接使用仓库中的网页文件。本地 Skill ZIP 也可[自行构建](docs/development.md)，源码版本为 1.3.0。跨宿主说明依据公开目录约定整理，不代表逐产品认证。
+
+v1.3 专门深化紫微事业解读：同一张盘，区分“职责是否适配”“是否已正式授权”“怎样分工”等具体问题，引用实际宫星和时间层，逐候选给出判断。见[三问与边界样例](docs/ziwei-career-examples.md)。八字、梅花沿用 v1.2 的解读与计算行为。
 
 ## 一段回答，应该说清什么
 
@@ -47,6 +49,7 @@
 | [版本状态](docs/release-status.md) | 已实现与仍未完成的验收 |
 | [开发与构建](docs/development.md) | 锁定环境、检查命令和发布流程 |
 | [v1.2 优化计划](docs/v1.2-optimization-plan.zh-CN.md) | 本版取舍与后续范围 |
+| [紫微深化方案](docs/v1.3-ziwei-interpretation-plan.zh-CN.md) | v1.3 的问题焦点、取证与完成条件 |
 | [更新日志](CHANGELOG.md) | 版本差异 |
 
 ## 许可与来源

@@ -79,4 +79,6 @@ for domain in ['career','migration','resources','relationships']:
  ['/candidates/groups/{group}/facts/{layer}'],[source(BASE+'analyze-ziwei/references/domain-map.md',domain),source(BASE+'analyze-ziwei/references/interpretation-workflow.md','Domain interpretation workflow')],
  selector={'kind':'domain','domain':domain},scopes=['traditional_structure','annual_cycle','multi_year_stage']))
 save('analyze-ziwei',z)
+with (R/'skills/analyze-ziwei/knowledge/SOURCES.md').open('a',encoding='utf-8') as handle:
+ handle.write('\nThe v1.3 career-rules.json file contains project-authored comparison procedures, not additional classical star-combination verdicts. Its authoritative guide is references/career-reading.md. Individual star and transformation labels still use cards.json and their existing sources. Rule binding, candidate coverage and layer checks certify reference integrity only; the authored examples are not measured model outputs or real-world prediction validation.\n')
 print('Knowledge cards:',len(b),len(m),len(z),'total',len(b)+len(m)+len(z))

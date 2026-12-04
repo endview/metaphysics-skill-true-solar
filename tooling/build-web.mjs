@@ -7,7 +7,7 @@ import {sha256} from '../runtime-src/common.mjs';
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const methods={
   'analyze-bazi':{title:'八字',refs:['analysis-workflow','ten-stems-and-ten-gods','branch-hidden-stems','relationships','charting-boundaries','compatibility']},
-  'analyze-ziwei':{title:'紫微斗数',refs:['domain-map','profiles','interpretation-workflow','candidate-sensitivity','facts-schema']},
+  'analyze-ziwei':{title:'紫微斗数',refs:['career-reading','domain-map','profiles','interpretation-workflow','candidate-sensitivity','facts-schema']},
   'cast-meihua':{title:'梅花易数',refs:['interpretation','protocol']},
   metaphysics:{title:'多方法编排',refs:['capability-registry','method-registry']}
 };
@@ -38,6 +38,12 @@ export async function buildWebFiles(){
         blocks.push(`### ${card.card_id}\n\n${card.selector?JSON.stringify(card.selector):conditions.join('; ')}\n\n${card.meaning}\n\n`+card.sources.map(s=>`来源：[${s.locator}](${s.reference})。${s.license}`).join('\n'));
       }
       blocks.push(await section(`skills/${name}/knowledge/SOURCES.md`));
+      if(name==='analyze-ziwei'){
+        const relative='skills/analyze-ziwei/knowledge/career-rules.json',raw=await read(relative);sources[relative]=sha256(raw);
+        blocks.push('## 事业问题规则\n\n项目编写的比较程序，不是古籍组合断语或成功率模型。');
+        for(const rule of JSON.parse(raw).rules)blocks.push('### '+rule.focus+'\n\n'+rule.task+'\n\n'+rule.meaning+'\n\n'+
+          [...rule.counter_readings,...rule.not_inferable,...rule.stop_conditions].map(s=>'- '+s).join('\n'));
+      }
     }
     files[`${name}.md`]=blocks.join('\n\n---\n\n')+'\n';
   }

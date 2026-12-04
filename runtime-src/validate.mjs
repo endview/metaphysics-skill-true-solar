@@ -73,7 +73,7 @@ export function finalizeResult({c,t,result,record,profile,draft,knowledge_cards,
   need(claims.length<=1024,'CLAIM_LIMIT');
   for(const claim of claims){
     need(plain(claim),'INVALID_CLAIM');
-    need(Object.keys(claim).every(k=>['claim_id','nature','text','binding','basis_refs','fact_ids','knowledge_card_refs','evidence_refs','timing','risk_flags','direction','goal_ref','conditions','counter_reading'].includes(k)),'UNKNOWN_CLAIM_FIELD');
+    need(Object.keys(claim).every(k=>['claim_id','nature','text','binding','basis_refs','fact_ids','knowledge_card_refs','evidence_refs','timing','risk_flags','direction','goal_ref','conditions','counter_reading',...(profile.claim_fields??[])].includes(k)),'UNKNOWN_CLAIM_FIELD');
     if(claim.conditions!==undefined)need(Array.isArray(claim.conditions)&&claim.conditions.every(x=>typeof x==='string'&&x.trim()),'CLAIM_CONDITIONS');
     if(claim.counter_reading!==undefined)text(claim.counter_reading,'counter_reading',16384);
     text(claim.claim_id,'claim_id');need(!ids.has(claim.claim_id),'DUPLICATE_CLAIM');ids.add(claim.claim_id);
@@ -125,7 +125,8 @@ export function finalizeResult({c,t,result,record,profile,draft,knowledge_cards,
       native_schema:profile.native_schema,child_schema:profile.child_schema,
       structural_checks:['G1','G2','G3','G4','G5-structural','G6-facts'],
       semantic_review:'not_performed',production_accepted:false},
-    claim_provenance:claims.map(x=>({claim_id:x.claim_id,nature:x.nature,knowledge_card_refs:clone(x.knowledge_card_refs??[]),evidence_refs:clone(x.evidence_refs??[]),timing:clone(x.timing??null),goal_ref:x.goal_ref??null,counter_reading:x.counter_reading??null})),
+    claim_provenance:claims.map(x=>({claim_id:x.claim_id,nature:x.nature,knowledge_card_refs:clone(x.knowledge_card_refs??[]),evidence_refs:clone(x.evidence_refs??[]),timing:clone(x.timing??null),goal_ref:x.goal_ref??null,counter_reading:x.counter_reading??null,
+      ...Object.fromEntries((profile.claim_fields??[]).filter(k=>x[k]!==undefined).map(k=>[k,clone(x[k])]))})),
     ...(draft.answer?{answer:clone(draft.answer)}:{}),
     child_result:child,fact_block:facts.map(f=>f.rendered).join('\n')};
   return bundle;

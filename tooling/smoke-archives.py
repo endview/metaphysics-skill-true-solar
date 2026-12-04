@@ -35,6 +35,29 @@ for name,entry in build['packages'].items():
    reject=subprocess.run([node,'scripts/run-verified.mjs','--once'],cwd=directory,input=json.dumps(bad)+'\n',capture_output=True,text=True,timeout=35,env=env)
    assert reject.returncode==2 and json.loads(reject.stdout)['code']=='INPUT_PREFLIGHT_FAILED'
    specifics={'native_exit_code':0,'successful_run_reused':True,'unsupported_prediction_scope_rejected':True}
+   if method=='ziwei':
+    focused_script="""
+import fs from 'node:fs';
+import {createProfile} from './scripts/profile.mjs';
+import {ReviewSession} from './scripts/_runtime/session-host.mjs';
+const input=JSON.parse(fs.readFileSync(0,'utf8'));
+input.analysis_scope='traditional_structure';input.criteria='Synthetic focused comparison only';
+input.method_inputs.interpretation={domain:'career',focus:'role_fit'};
+const session=new ReviewSession(await createProfile()),subject_ref=session.store.registerSubject('Synthetic');
+const event_ref=session.store.registerEvent(subject_ref,'Synthetic',{reason:'Independent clean ZIP check'});
+const c=session.open({...input,subject_ref,event_ref,proposition_id:'synthetic-focused'}),q={case_id:c.case_id,task_id:c.tasks[0].task_id};
+await session.handle({op:'compute',...q});
+const knowledge=await session.handle({op:'knowledge',...q}),draft=session.factDraft(q.case_id,q.task_id);
+const rule=knowledge.cards.find(c=>c.binding?.role==='question'&&c.binding.layer==='origin'),ref=rule.card_id+'@'+rule.version;
+draft.claims.push({claim_id:'main',nature:'traditional_interpretation',binding:draft.binding,text:'Synthetic contract-only comparison.',direction:'mixed',basis_refs:rule.fact_requirements,knowledge_card_refs:[ref],counter_reading:'Synthetic competing reading.',conditions:['Synthetic condition.'],ziwei_evidence:{candidates:[{group_id:rule.binding.group_id,layer:'origin',direction:'mixed',card_refs:[ref]}]}});
+draft.answer={primary_claim_id:'main',counter_reading:'Synthetic competing reading.',change_conditions:['Synthetic change condition.'],next_step_claim_id:null};
+const bundle=await session.handle({op:'finalize',...q,draft}),packet=await session.handle({op:'reading_packet',...q});
+console.log(JSON.stringify({schema:knowledge.evidence.schema,proof:bundle.claim_provenance.at(-1).ziwei_evidence.candidates.length,focus:packet.focus,runs:session.store.records(c.case_id).length}));
+"""
+    focused=subprocess.run([node,'--input-type=module','-e',focused_script],cwd=directory,input=json.dumps(inputs[method]),capture_output=True,text=True,timeout=35,env=env)
+    assert focused.returncode==0,(focused.stdout,focused.stderr)
+    assert json.loads(focused.stdout)=={'schema':'ziwei.question-evidence.v1','proof':1,'focus':'role_fit','runs':1}
+    specifics['focused_career_roundtrip']=True
   else:
    req={'op':'run','input':{'request_id':'qa','subject_ref':'s','event_ref':'e','proposition_id':'p','question':'Synthetic review','criteria':'Structural only','methods':['bazi'],'inputs':{'bazi':inputs['bazi']}}}
    run=subprocess.run([node,'scripts/route.mjs'],cwd=directory,input=json.dumps(req)+'\n',capture_output=True,text=True,timeout=15,env=env)

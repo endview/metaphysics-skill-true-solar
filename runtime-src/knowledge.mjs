@@ -11,6 +11,10 @@ export async function selectKnowledge(profile,payload,c,{domain=null,max_cards=2
   if(profile.method_id==='ziwei'&&frozen) {
     need(domain===null||domain===frozen,'KNOWLEDGE_DOMAIN_FROZEN');domain=frozen;
   }
+  if(profile.selectKnowledge){
+    const selected=await profile.selectKnowledge(payload,c,{domain,max_cards});
+    if(selected!==null)return selected;
+  }
   const data=parseStrictJson(await fs.readFile(path.join(profile.root,'knowledge/cards.json'),'utf8'),{maxBytes:1048576});
   need(data.schema==='metaphysics.knowledge-cards.v1','KNOWLEDGE_SCHEMA');const selected=[];
   for(const original of data.cards) {

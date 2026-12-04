@@ -4,6 +4,8 @@
 
 ## 标准输出
 
+v1.3 的 career 深化模式沿用标准子结果，新增证据保存在外层 bundle.claim_provenance 与路由分支结果的同名字段中。每条 traditional_interpretation 的 ziwei_evidence 形状见 [career-reading.md](career-reading.md)。它记录候选与引用，不将语义质量或预测结果标成已验证。网页读盘不生成本地封装。
+
 先按 answer-guide.md 回答原问题，再按需展开以下核查材料。不要让范围声明、十二宫介绍和来源字段淹没主判断。工具模式草稿有 answer；网页模式据已有盘面读盘，不伪造执行封装。
 
 1. **范围与依据**：实际回答的问题、时间层、`B/P` 等级、`time_basis=true_solar`、`verification_status`、换算来源／profile／版本、排盘来源与流派配置。

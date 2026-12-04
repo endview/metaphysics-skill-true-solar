@@ -1,6 +1,6 @@
 # Repository navigation for AI contributors
 
-This repository contains four self-contained Agent Skills. Start with [README](README.md), [current usage](docs/usage.md) and [release status](docs/release-status.md). The v1.2 source implements conclusion-first drafts and portable web reading guides. Engineering checks do not certify prediction accuracy or product installation.
+This repository contains four self-contained Agent Skills. Start with [README](README.md), [current usage](docs/usage.md) and [release status](docs/release-status.md). v1.3 adds optional question-focused Ziwei career evidence to the v1.2 conclusion-first and web-reading paths. Engineering checks do not certify prediction accuracy or product installation.
 
 ## Edit the source
 
@@ -8,6 +8,7 @@ This repository contains four self-contained Agent Skills. Start with [README](R
 |---|---|
 | User-facing answer and imported-chart rules | [answer guide](docs/answer-guide.md), [web reading rules](docs/web-reading.md) |
 | Native calculation, inputs and method-specific interpretation | The appropriate directory in [skills](skills/) |
+| Focused Ziwei career evidence and comparison procedures | [career-reading.mjs](skills/analyze-ziwei/scripts/career-reading.mjs), [career guide](skills/analyze-ziwei/references/career-reading.md), [registered procedures](skills/analyze-ziwei/knowledge/career-rules.json) |
 | Shared execution, sessions, knowledge filtering and validation | [runtime-src](runtime-src/) |
 | Multi-method orchestration | [route-v5](runtime-src/route-v5.mjs), [orchestration contract](skills/metaphysics/references/orchestration-contract.md) |
 | Native ZIP allowlists and building | [package allowlist](tooling/package-allowlist.json), [build-skills](tooling/build-skills.py) |

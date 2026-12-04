@@ -88,7 +88,64 @@
         "required": [
           "claim_id",
           "nature"
-        ]
+        ],
+        "properties": {
+          "ziwei_evidence": {
+            "type": "object",
+            "properties": {
+              "candidates": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 64,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "group_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "layer": {
+                      "enum": [
+                        "origin",
+                        "decadal",
+                        "yearly"
+                      ]
+                    },
+                    "direction": {
+                      "enum": [
+                        "supportive",
+                        "cautionary",
+                        "mixed",
+                        "neutral",
+                        "unknown"
+                      ]
+                    },
+                    "card_refs": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "required": [
+                    "group_id",
+                    "layer",
+                    "direction",
+                    "card_refs"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "candidates"
+            ],
+            "additionalProperties": false
+          }
+        }
       }
     },
     "answer": {

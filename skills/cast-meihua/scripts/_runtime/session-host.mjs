@@ -115,6 +115,7 @@ export function readingPacket(c,t,payload,profile) {
   return {schema:'metaphysics.reading-packet.v1',method:t.method,rule_profile:profile.rule_profile,
     question:c.question,criteria:c.criteria,window:clone(c.window),analysis_scope:c.analysis_scope,
     domain:t.method_inputs.interpretation?.domain??null,
+    ...(t.method==='ziwei'&&t.method_inputs.interpretation?.focus?{focus:t.method_inputs.interpretation.focus}:{}),
     source:{kind:'imported_calculation',verification:'not_verified_by_receiving_chat',native_schema:profile.native_schema,
       time_basis:payload.source?.time_basis??payload.case?.castTime?.timeBasis??(['resolved','candidate_set'].includes(payload.evidence?.time_basis?.resolution_status)?'true_solar':'unknown'),
       time_declaration:payload.source?.time_provenance?{birth:payload.source.time_provenance.birth.verification_status,target:payload.source.time_provenance.target.verification_status}:payload.evidence?.time_basis?.verification_status??null,

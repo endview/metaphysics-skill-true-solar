@@ -35,6 +35,8 @@
 
 只比较与当前问题有关的结构，避免为不相关星曜制造额外分支。
 
+在事业深化模式中，primary_claim_id 对应的主张使用 ziwei_evidence.candidates 逐组覆盖实际不同的事实盘。每组附 direction、layer 和该组规则卡引用。组内重复参数不会成为额外支持票；主答遗漏一组、借用别组卡或把本命冒作阶段证据均应拒绝。两组分别 supportive 与 cautionary，或关键组 unknown 时，主答 unknown，倾向分省略或 null。
+
 ## 不同 profile 或流派
 
 同一出生候选组内若使用不同出生换算 profile，或同一目标候选组内使用不同目标换算 profile，应拆成独立 profile 分支。不同排盘 profile 或流派也必须分别冻结输入与规则、独立生成事实层，再并列呈现；不得计算共同候选覆盖率，也不得用本页的稳定性标签把不同规则合成一张盘。

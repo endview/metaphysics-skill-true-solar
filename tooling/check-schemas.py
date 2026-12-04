@@ -8,6 +8,8 @@ script="""
 import {ReviewSession} from './runtime-src/session-host.mjs';
 import {reviewInput} from './tests/fixtures/synthetic/native-inputs.mjs';import {ziweiReview} from './tests/fixtures/synthetic/ziwei-input.mjs';
 import {RouterV5} from './runtime-src/route-v5.mjs';import {LocalRouteHost} from './runtime-src/local-route-host.mjs';
+import {careerReadings} from './tests/fixtures/synthetic/ziwei-career-readings.mjs';
+import {careerInput,careerDraft} from './tests/fixtures/synthetic/ziwei-career-session.mjs';
 const samples=[];
 for(const [method,name] of [['bazi','analyze-bazi'],['ziwei','analyze-ziwei'],['meihua','cast-meihua']]){
  const {createProfile}=await import('./skills/'+name+'/scripts/profile.mjs');const session=new ReviewSession(await createProfile());
@@ -32,6 +34,17 @@ const first=await routed.run(req),{context}=routed.branchContext(first.route_id,
 draft.claims.push({claim_id:'routed-reading',nature:'traditional_interpretation',binding:draft.binding,text:'Synthetic routed schema example.',direction:'unknown',basis_refs:card.fact_requirements,knowledge_card_refs:[card.card_id+'@'+card.version]});
 draft.answer={primary_claim_id:'routed-reading',counter_reading:'Synthetic alternative.',change_conditions:['More fixture evidence is needed.'],next_step_claim_id:null};
 const final=await routed.finalizeBranch(first.route_id,'bazi',draft);samples.push(['metaphysics.route-output.v5',final],['metaphysics.adapter-result.v4',final.results[0]]);
+const ziweiHost=new LocalRouteHost({ziwei:process.cwd()+'/skills/analyze-ziwei'}),focused=new RouterV5(ziweiHost),focusedRequest={...r,request_id:'schema-focused-route',event_ref:'focused-event',question:careerReadings[0].question,methods:['ziwei'],inputs:{ziwei:careerInput(careerReadings[0])}};
+const focusedRun=await focused.run(focusedRequest),focusedContext=focused.branchContext(focusedRun.route_id,'ziwei').context;
+const focusedDraft=careerDraft(focusedContext.facts,focusedContext.knowledge,careerReadings[0]);
+const focusedFinal=await focused.finalizeBranch(focusedRun.route_id,'ziwei',focusedDraft);
+samples.push(['metaphysics.interpretation-draft.v1',focusedDraft],['metaphysics.route-output.v5',focusedFinal],['metaphysics.adapter-result.v4',focusedFinal.results[0]]);
+const {createProfile:focusedProfile}=await import('./skills/analyze-ziwei/scripts/profile.mjs'),focusedSession=new ReviewSession(await focusedProfile());
+const fsu=focusedSession.store.registerSubject('Synthetic'),fe=focusedSession.store.registerEvent(fsu,'Synthetic',{reason:'Focused schema fixture'});
+const fc=focusedSession.open({...careerInput(careerReadings[0]),subject_ref:fsu,event_ref:fe,proposition_id:'focused'}),fq={case_id:fc.case_id,task_id:fc.tasks[0].task_id};
+await focusedSession.handle({op:'compute',...fq});
+const fk=await focusedSession.handle({op:'knowledge',...fq}),fd=careerDraft(focusedSession.factDraft(fq.case_id,fq.task_id),fk,careerReadings[0]);
+samples.push(['metaphysics.execution-bundle.v1',await focusedSession.handle({op:'finalize',...fq,draft:fd})]);
 console.log(JSON.stringify(samples));
 """
 samples=json.loads(subprocess.check_output(['node','--input-type=module','-e',script],cwd=root,text=True))

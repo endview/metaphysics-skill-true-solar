@@ -10,8 +10,8 @@ import subprocess
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-TAG = 'v1.2'
-TITLE = 'v1.2｜先给结论，支持本地执行与网页读盘'
+TAG = 'v1.3'
+TITLE = 'v1.3｜紫微事业解读：按问题取证，逐候选给结论'
 SKILLS = ('metaphysics', 'analyze-bazi', 'analyze-ziwei', 'cast-meihua')
 
 
@@ -30,7 +30,7 @@ def checksums(directory, name):
 
 
 def build(output):
-    if json.loads((ROOT / 'package.json').read_text())['version'] != '1.2.0':
+    if json.loads((ROOT / 'package.json').read_text())['version'] != '1.3.0':
         raise SystemExit('Update the release target and notes for the new version')
     if output == ROOT or output.is_relative_to(ROOT):
         raise SystemExit('Release output must be outside the source tree')
@@ -59,7 +59,7 @@ def build(output):
     with zipfile.ZipFile(output / f'metaphysics-skills-{TAG}.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
         for name in SKILLS:
             archive.write(ROOT / 'dist' / name / 'skill.zip', name + '/skill.zip')
-        archive.writestr('README.txt', 'v1.2\nExtract this container, then import each <skill-name>/skill.zip separately.\n')
+        archive.writestr('README.txt', 'v1.3\nExtract this container, then import each <skill-name>/skill.zip separately.\n')
     run('node', 'tooling/build-web.mjs', '--check')
     with zipfile.ZipFile(output / f'metaphysics-web-{TAG}.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
         for p in sorted((ROOT / 'web').iterdir()):
