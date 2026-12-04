@@ -1,6 +1,6 @@
 # Repository navigation for AI contributors
 
-This repository contains four self-contained Agent Skills. Start with [README](README.md), [current usage](docs/usage.md) and [release status](docs/release-status.md). v1.3 adds optional question-focused Ziwei career evidence to the v1.2 conclusion-first and web-reading paths. Engineering checks do not certify prediction accuracy or product installation.
+This repository contains four self-contained Agent Skills. Start with [README](README.md), [current usage](docs/usage.md) and [release status](docs/release-status.md). v1.4 is a local candidate adding reading modes, topic synthesis and conditional evidence procedures; v1.3 focused Ziwei career contracts remain supported. Engineering checks do not certify writing quality, prediction accuracy or product installation.
 
 ## Edit the source
 
@@ -9,6 +9,8 @@ This repository contains four self-contained Agent Skills. Start with [README](R
 | User-facing answer and imported-chart rules | [answer guide](docs/answer-guide.md), [web reading rules](docs/web-reading.md) |
 | Native calculation, inputs and method-specific interpretation | The appropriate directory in [skills](skills/) |
 | Focused Ziwei career evidence and comparison procedures | [career-reading.mjs](skills/analyze-ziwei/scripts/career-reading.mjs), [career guide](skills/analyze-ziwei/references/career-reading.md), [registered procedures](skills/analyze-ziwei/knowledge/career-rules.json) |
+| Conditional Bazi / general Ziwei topic procedures | Method-owned scripts/reading.mjs, knowledge/reading-rules.json and references/reading-rules.md |
+| Topic synthesis and reading acceptance | [synthesis guide](skills/metaphysics/references/topic-synthesis.md), [acceptance](docs/v1.4-reading-acceptance.md) |
 | Shared execution, sessions, knowledge filtering and validation | [runtime-src](runtime-src/) |
 | Multi-method orchestration | [route-v5](runtime-src/route-v5.mjs), [orchestration contract](skills/metaphysics/references/orchestration-contract.md) |
 | Native ZIP allowlists and building | [package allowlist](tooling/package-allowlist.json), [build-skills](tooling/build-skills.py) |

@@ -6,6 +6,7 @@ import {exactKeys,verifyPackageSources,projectStandardClaims,buildStandardChild,
 import {preflightZiwei} from './engine/run.mjs';
 import {sha256Canonical} from './engine/canonical-json.mjs';
 import {validateFocus,selectCareerKnowledge,validateCareerDraft} from './career-reading.mjs';
+import {selectGeneralKnowledge,validateGeneralReading} from './reading.mjs';
 export const RULE_PROFILE='ziwei-verified-v1';
 export function prepareZiwei(input,c) {
   exactKeys(input,['native_input','interpretation']);
@@ -80,11 +81,12 @@ export async function createProfile() {
     preflight(input,c){try{prepareZiwei(input,c);return [];}catch(e){return [e.code||e.message];}},prepareInput:prepareZiwei,
     validateNative:validateZiweiNative,factDefinitions:ziweiFacts,projectClaims:projectStandardClaims,
     claim_fields:['ziwei_evidence'],
-    selectKnowledge:(payload,c,options)=>selectCareerKnowledge(root,payload,c,options),
+    selectKnowledge:async(payload,c,options)=>await selectCareerKnowledge(root,payload,c,options)??await selectGeneralKnowledge(root,payload,c,options),
     validateDraft({draft,c,t,payload,knowledge_cards}) {
       if(c.analysis_scope==='structural_review') need(draft.claims.every(x=>x.nature==='calculation_fact'),'INTERPRETATION_NOT_IMPLEMENTED');
       else need(draft.status!=='ok'||draft.claims.some(x=>x.nature==='traditional_interpretation'),'INTERPRETATION_REQUIRED');
       validateCareerDraft({draft,c,t,payload,knowledge_cards});
+      validateGeneralReading({draft,c,payload,knowledge_cards});
     },
     buildChild({status,claims,payload,c,t}) {return buildStandardChild({status,claims,payload,c,t,
       uncertainty:['Single engine yields P1, not P2. True-solar selections are user-declared, not independently converted.','Retain every candidate; do not select by life events.'],

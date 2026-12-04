@@ -1,6 +1,6 @@
 # 紫微斗数：网页读盘指引
 
-版本 1.3.0。本文件供只能读文本的 AI 聊天使用，是规则资料，不是一次排盘结果。已安装工具的宿主应使用原 Skill。
+版本 1.4.0。本文件供只能读文本的 AI 聊天使用，是规则资料，不是一次排盘结果。已安装工具的宿主应使用原 Skill。
 
 来源为本仓库的维护文档，按 AGPL-3.0-only 分发；第三方资料归属沿用 [NOTICE](https://github.com/endview/metaphysics-skill-true-solar/blob/main/NOTICE.md)。
 
@@ -36,21 +36,45 @@
 
 本地 compute 后可以调用 reading_packet，取得缩减的盘面与版本信息。它默认不导出对象标签、原始出生记录、地点和经度；问题原文仍可能含个人信息，转发前由用户检查。导入方保留来源为导入资料，不因含有摘要或版本号就视为本轮核验。网页不具备本地事件锁或持久去重保证。
 
-先给主判断，再给具体依据、反证和行动。只有盘面已齐时才解读，不能把“工具不可用”写成三段空泛建议。
+按回答指南区分全盘、专题与单事。全盘保留各有依据的领域结论；多方法按主题归属判断，不把导入资料称为本轮校验。只收到一个方法时先交付这一部分，列明另一部分缺什么，不补造另一张盘。只有相关盘面已齐的部分才解读，不能把“工具不可用”写成三段空泛建议。
 
 ---
 
 <!-- source: docs/answer-guide.md -->
 
-# 先回答，再给依据
+# 按问题展开，先回答再给依据
 
 首段直接答原问题。问两种走向时，说明更偏哪一种、为什么另一种较弱。证据相当就说分不出；缺资料就说缺哪项。不要用“机会与挑战并存”“保持积极、主动沟通”代替判断。资料不支持时，不为了显得果断而选边。
 
-紧接着引用能区分选项的本盘结构，给最强反证和改判条件。保留用户问题的对象、成功标准和时间范围。现实信息只按现实来源使用，不能把用户说过的经历包装成命盘算出的事实。来源、版本和完整事实块放在主要答复之后。
+## 先选阅读模式
+
+从用户原话判断，不把模式菜单交给用户。模式是交付方式，不是新的排盘参数；追问变窄时复用已冻结的盘。
+
+| 请求 | 展开方式 |
+|---|---|
+| “分析命盘”“八字紫微结合看” | 全盘。短总断后覆盖有依据的不同问题：总格局、优势及代价、事业、收入来源与留存、关系、阶段与当下取舍。不是固定标题表，也没有三条结论上限。 |
+| “看事业”“看看感情” | 专题。在该领域内区分真正不同的问题，不顺带扩展所有领域。事业可区分专业产出、项目牵头、人员管理和正式权限。 |
+| “要不要接？”“和刚才那个比呢？” | 单事或追问。先答选项，再给关键依据、最强另一读法和一个下一步。不要重新交付整盘。梅花通常沿用此模式及本卦→体用→动爻→变卦的顺序。 |
+
+全盘的开头要有鲜明的主线，例如“这张盘更突出哪种能力，发挥它要付出什么代价”，随后交付各领域独立的判断。不能为了简明，只留事业、把其他有证据的领域删掉；也不能为了凑齐栏目，对无依据的领域编结论。用户明确问了但资料不足的部分，说明缺项如何影响判断，先交付能完成的部分。
+
+## 一段话增加一个判断
+
+“财帛有动象、资源变化大、钱财流动”是同义重复。收入靠什么形成、为什么未必留得下、什么合作条件影响净回报，才是不同的问题。每段先写该问题的判断，再用能区分读法的本盘结构解释；另一结构、候选或现实条件确实会改变判断时，说明它改变哪一项。不把同一结构换成三个近义词当作证据增量。
+
+长处与代价成对说明，但不机械制造“一好一坏”。强弱、调候、格局分别判断；有输出或资源主题，不能跳到创业、晋升或收入金额。感情读自己的期待、投入和安排，不给未出现的伴侣编品性。阶段写清“原来怎样、所给岁运多了什么”；没有阶段资料就不预告未来十年。
+
+保留用户问题的对象、成功标准和时间范围。现实信息只按现实来源使用，不能把用户说过的经历包装成命盘算出的事实。没有现实背景时，写“如果你发现……”或“可以观察……”，不用“你已经……”。来源、版本和完整事实块放在主要答复之后；解释边界集中交代一次，影响具体判断的缺项放在相关段落，不逐段重复免责声明。
 
 八字只展开与所问有关的结构，不逐项介绍十神。紫微先选问题领域和本命／大限／流年，再读目标宫、三方四正、四化和命身背景；不要列十二宫通用描述。梅花保留本卦、体用、动爻、变卦的先后顺序，多义时选最多两种读法并给出主次。多方法分歧原样说明，不投票、不平均分数。
 
-建议只写用户能做的一步，并说明它与已知情况的关系。没有现实材料时，可以指出要核实什么，不能自行补造预算、承诺或成功标准。用户只要事实核对时，只交事实，不加预测。
+单事给一个最有区分度的下一步；全盘可以给各领域不同的观察点，末尾指出眼下优先核实或尝试哪件事、什么反馈会改变建议。没有现实材料时，可以指出要核实什么，不能自行补造预算、承诺或成功标准，也不把条件式观察点冒充已验证的行动主张。用户只要事实核对时，只交事实，不加预测。
+
+## 多方法按主题合参
+
+交付按事业、资源、关系、阶段等用户问题组织，避免先一篇八字、再一篇紫微。只使用各分支已校验的 claims；每段能追溯到方法、主张 ID、候选和时间层。可在审阅笔记维护这些关联，不向 draft 增塞未登记字段。
+
+第二方法应增加定位、条件或反证。例如八字说明产出与报酬的关系，紫微进一步分辨亲自执行与资源调配；若只是换词复述，不另加一段。只能由一法支持的判断就归属这一法。两法窗口不同，分别说明；立春年与农历年不能因同为某公历年就叫互证。冲突保留差异，不投票或平均分。主路由不读原生盘面替另一分支现编断语；没有独立模型隔离仍保持 blocked_isolation，主题编排不改变组合状态。
 
 ## 本地正式解读的 answer
 
@@ -67,7 +91,7 @@
 
 primary_claim_id 指向 traditional_interpretation 主张，主张必须有 direction 和实际依据。无法区分时用 unknown，在主张正文说明分不出哪两种可能。next_step_claim_id 可以为 null；若填入，必须指向有 observe 证据的 action_recommendation。最强反证和改判条件也不能夹带精确日期、保证或虚构概率。
 
-成功后先呈现 answer 指向的主张，后呈现依据与反证。完整 answer 保存在执行 bundle 和路由分支结果中。结构校验只证明字段和引用有效，不能证明文字对题，语义仍需审阅。
+成功后先呈现 answer 指向的主张，后呈现依据与反证。全盘的 answer 只选总主线，其他有依据的领域分别进入 claims，不能把 primary_claim_id 当作只准有一个结论。新规则卡绑定候选和层级；旧草稿仍可用已有卡。完整 answer 保存在执行 bundle 和路由分支结果中。结构校验只证明字段和引用有效，不能证明文字对题，语义仍需审阅。
 
 ## 可选倾向分
 
@@ -84,7 +108,7 @@ primary_claim_id 指向 traditional_interpretation 主张，主张必须有 dire
 
 ## 回答质量审阅
 
-分别检查：是否答了原问题；依据能否区分选项；是否说清改判条件。每项 0 或 1 分，供修改回答使用，不当成准确率。把问题换成另一件事仍能原句照用，或引用的结构与结论无关，就退回重写。明确且有理由的“不可判”同样可以得 3 分。JSON 校验通过不自动获得这三分。
+先按问题预标资料能够支持哪些不同判断。全盘中，事业、财务、关系和阶段各有证据却漏掉任一项，退回补写；资料不足且说明原因不算漏项。再分别检查：是否答了原问题；依据能否区分选项；是否说清改判条件。每项 0 或 1 分，供修改回答使用，不当成准确率。把问题换成另一件事仍能原句照用，或拿掉决定性证据仍不修改受影响的结论，就退回重写。明确且有理由的“不可判”同样可以得 3 分。JSON 校验、标题数量、篇幅和吉凶词数量都不能代替语义审阅。
 
 ---
 
@@ -156,6 +180,42 @@ formal_authority 的 unknown 表示“不能由盘判断正式决定”，不是
 **亲自交付还是协调资源（delivery_balance）：** 在确有授权和接手人的前提下，可先试将一项交付交给他人、自己把关资源和验收，而不是一下停掉亲自交付。这里比较官禄的资源责任与财帛的执行主题；没有接手人时，短期建议会改变，不推定用户已有下属。
 
 以上三段需要不同论证。遮掉题干后，读者应能说出它分别解决的是责任形式、组织事实还是工作分工；只改标题不算完成。若关键事实不在盘面，必须撤回对应解释。
+
+---
+
+<!-- source: skills/analyze-ziwei/references/reading-rules.md -->
+
+# 全盘的主题取证
+
+用户要求整盘或阶段综合阅读，冻结 `interpretation.domain: general` 后读本页及 [回答要求](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-ziwei/references/answer-guide.md)。专题仍按 [领域地图](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-ziwei/references/domain-map.md)选择资料；事业窄问沿用 [career-reading.md](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-ziwei/references/career-reading.md) 的 focus，不能以 general 绕开正式授权或候选检查。
+
+规则登记在 [reading-rules.json](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-ziwei/knowledge/reading-rules.json)。它们是项目编写的比较程序，来源是本项目 [解释工作流](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-ziwei/references/interpretation-workflow.md) 对宫位、三方四正、命身和四化的使用约束；星曜词义继续沿用 [cards.json](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-ziwei/knowledge/cards.json) 的来源。未引用新的古诀，不把项目读法写成获认证的古籍组合断语。宫位关系开启一个问题，不自动决定方向。
+
+## roles：能力发挥与职责
+
+命身、官禄、财帛分别回答惯常着力点、工作内容、产出与资源交换。以实际主辅曜、亮度、四化及官禄三方四正，区分专业交付、项目接口、资源协调和人员管理。挑最能区分读法的组合，给一个主读法及它的代价；资深执行是“统筹”主题的重要竞争读法。不能把命身或化权当成岗位任命、能力测验或已有下属。
+
+## resources：获得与保留
+
+财帛及三方四正为主，官禄说明投入来源；田宅补充长期资源安排，福德补充主观满足与恢复，二者都不自动等同储蓄。分开争取资源、承担成本、保留回报。有些盘只能支持其中一项，就只断这一项。资源活跃可能同时意味着周转、成本和责任；没有组合及现实收支依据时，不断富有、破财或资产规模。
+
+可引导用户观察收入变化之后，时间、返工和持续义务是否也变化。无现实背景只能提出观察点，不编造合同、家庭负担或支出事实。
+
+## relationships：期待与安排
+
+以夫妻宫及三方四正对读其对宫官禄，命身和福德作背景。先看组合支持冲突、协同还是尚不能区分，不因“夫妻对官禄”就模板化地断工作挤占感情。讲自己如何表达承诺、分配投入或修复安排，不把宫位变成对方品性。单身或关系状态未知时用条件句，不虚构失约或过去恋情。
+
+## time-layers：新增条件
+
+固定本命，依次看所给大限、流年的实际宫位映射、四化和 `applicability`。异层四化保留星名、类型、出处和落点：本命禄与大限忌可以分别描述长期着力与阶段牵制，不抵消、不合成双倍吉凶。每个阶段判断说明相对本命改变哪一点。
+
+流年仍是目标日期所属农历年周期；既不扩大为完整公历年，也不下钻至流月流日。与八字年界不同就分别归属，不叫两法同年互证。
+
+## 绑定与旧路径
+
+general 的 `knowledge` 增加按主题、候选组和层级绑定的程序卡及 `reading` 上下文；没有新增草稿字段，也没有替代事业焦点的 `ziwei_evidence` 协议。引用程序卡时，主张需要具体反证和条件，引用卡列出的精确宫星与映射，不用整盘路径作捷径。主答引用新卡就要覆盖所有候选的当前层。候选给相反读法时正文保留冲突、主答不可判，不评分；引用校验不能自动识别这类语义冲突。
+
+旧 general 字典卡草稿、domain-only 事业和五种事业 focus 保持各自契约。无执行工具的网页按可见资料做同样比较，不能伪造卡实例、工具校验或候选覆盖成功。
 
 ---
 
@@ -376,6 +436,8 @@ V1 不使用小限、流月、流日或流时，不以任何变体绕过该限�
 # 解释工作流
 
 ## 1. 固定范围
+
+整盘默认 general，先读 [reading-rules.md](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-ziwei/references/reading-rules.md) 的主题比较；不要为简短而只讲事业。专题保留领域范围，单事直接回答选项。各领域有证据就给不同判断，无依据就明确缺项，不按十二宫填表。
 
 事业窄问题先按 [career-reading.md](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-ziwei/references/career-reading.md)识别职责适配、正式授权、交付分工、环境选择或阶段重心，再冻结可选 focus。不能只因同属事业就使用同一套论证。用户要概览时仍允许 domain-only，不强拆二选一。
 
@@ -944,6 +1006,66 @@ The cards contain original concise abstractions, not source transcriptions. Sour
 Reviewed 2026-09-06. Review is an engineering/source review, not independent empirical or human expert certification.
 
 The v1.3 career-rules.json file contains project-authored comparison procedures, not additional classical star-combination verdicts. Its authoritative guide is references/career-reading.md. Individual star and transformation labels still use cards.json and their existing sources. Rule binding, candidate coverage and layer checks certify reference integrity only; the authored examples are not measured model outputs or real-world prediction validation.
+
+The v1.4 reading-rules.json procedures are project-authored conditional comparisons, documented in references/reading-rules.md and bound at runtime to exact candidate/layer facts. They add no newly transcribed ancient verdicts or commercial articles. Reviewed 2026-12-05 for source attribution, conditions and inference limits; no independent expert or empirical certification. The 102 dictionary/framework cards remain separate from these seven procedures.
+
+---
+
+## 条件比较程序
+
+项目编写的读法。前提只开启比较，不等于格局成立或事件发生；无工具时按可见盘面核对，不伪造程序卡实例。
+
+---
+
+### roles
+
+取证宫位：soul, career, wealth
+
+命身讨论惯常着力点，官禄讨论工作职责，财帛讨论产出与资源交换。以各自实际宫星及官禄三方四正作比较：哪一处支持专业交付，哪一处支持接口、分工或资源责任？选最有区分度的结构给主读法，并说明代价，不把三宫主题合成一个管理天赋标签。
+
+- 同一统筹主题也可体现为资深执行或项目接口；若财帛与命身更强调亲自参与，纯人员管理不是唯一读法。
+- 庙旺、辅曜、四化与空宫参考的对宫可能改变单星标签的主次。
+- 能力测验、职位、实际权限、必然晋升或应创业。
+- 先给职责取舍，再给出处；正式授权仍走现实资料。窄事业问题优先沿用 v1.3 focus。
+
+---
+
+### resources
+
+取证宫位：wealth, career, property, spirit
+
+以财帛及其三方四正讨论争取和调配资源，官禄补充资源从何种投入形成；田宅只补长期安排，福德只补满足与恢复。获得、承担、保留回报是不同问题：各有实际组合证据才分别下判断；不能以财帛一处活跃便断富有，也不能以化忌直接断破财。
+
+- 资源流动可表现为机会，也可表现为成本、责任或周转；实际收支未知时，两者不能由活跃程度区分。
+- 长期资源宫位不自动代表储蓄，现实合同、成本和家庭安排可改变留存结果。
+- 收入金额、净资产、金融产品推荐、房价、赌博结果或必然亏损。
+- 分别回答来源与留存；没有独立留存依据时明确该项不可判，并给一个可观察的收支或责任问题。
+
+---
+
+### relationships
+
+取证宫位：spouse, career, soul, spirit
+
+夫妻宫与其对宫官禄、三方四正对读，命身和福德补充自身投入、期待及恢复方式。只有实际星曜与四化支持重心张力，才谈工作安排与承诺如何协调；若支持协同，则说明在哪些安排下较能相容。对宫关系是取证入口，不是必然冲突。
+
+- 工作与关系也可共享目标和资源，不必然互相妨碍。
+- 结构只支持自身互动假设；现实相处方式、单身状态与对方表达均未由宫位确定。
+- 伴侣品德、秘密思想、是否出轨、必婚必离、婚期或性别角色义务。
+- 给一项可观察的期待或安排问题，不杜撰恋爱经历；无关系背景时用条件句。
+
+---
+
+### time-layers
+
+取证宫位：soul, career, wealth, spouse
+
+冻结本命实际宫星，再读已选大限与流年宫名映射、适用边界及四化落点。同一星曜的生年四化、大限四化、流年四化按来源分开：指出当前层新增或削弱哪一项主题，不能把异层禄忌相抵、加成双倍吉凶或改写原星。
+
+- 异层化象可分别描述长期着力与阶段牵制，不必解释为相互矛盾的事件。
+- 映射变化不等于发生调岗、分手或收入变化，仍需实际经历核对。
+- 流月流日流时、具体事件日期、完整公历年结论、精确成败概率。
+- 主答所问阶段须引用该阶段具体事实；年界保留农历年口径，与八字立春年不可直接叫互证。
 
 ---
 

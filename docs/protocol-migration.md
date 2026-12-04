@@ -19,6 +19,10 @@
 
 answer 是 draft、执行 bundle 和路由分支结果的扩展字段，标准子结果及原生事实载荷保持原状。reading_packet 只是导出已有计算，导入方不能把它升级为本轮已核验。生成的网页资料不运行本地协议。
 
+## v1.4 条件／主题卡（兼容现有草稿）
+
+没有新增公开输入或 draft 字段。阅读模式由助手从原话判断；紫微全盘仍用 general。knowledge 新增可选 reading 上下文，旧宿主可忽略；新卡引用包含命盘哈希，并绑定候选和时间层。引用新卡的主张需反证、非空条件和精确事实；作为主答时覆盖全部候选的当前层。旧字典卡草稿、domain-only 和 v1.3 focus 保持原契约。主题合参仅在交付层整理已有 claims，不新增 route 状态。
+
 ## v1.3 紫微可选深化模式
 
 只给 interpretation.domain 的 v1.2 输入仍然有效，八字和梅花不增加字段。career 域可选 focus：role_fit、formal_authority、delivery_balance、environment_choice、stage_priority。焦点要在首次冻结前确定；stage_priority 需 multi_year_stage 或 annual_cycle，不能用只给本命的请求充数。

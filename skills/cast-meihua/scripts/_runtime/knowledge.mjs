@@ -15,6 +15,11 @@ export async function selectKnowledge(profile,payload,c,{domain=null,max_cards=2
     const selected=await profile.selectKnowledge(payload,c,{domain,max_cards});
     if(selected!==null)return selected;
   }
+  return selectPackagedKnowledge(profile,payload,c,{domain,max_cards});
+}
+
+// Method-owned procedures can extend the dictionary without copying its selector.
+export async function selectPackagedKnowledge(profile,payload,c,{domain=null,max_cards=24}={}) {
   const data=parseStrictJson(await fs.readFile(path.join(profile.root,'knowledge/cards.json'),'utf8'),{maxBytes:1048576});
   need(data.schema==='metaphysics.knowledge-cards.v1','KNOWLEDGE_SCHEMA');const selected=[];
   for(const original of data.cards) {
@@ -55,6 +60,28 @@ export async function selectKnowledge(profile,payload,c,{domain=null,max_cards=2
   // Never silently trim away candidate groups; the caller chooses narrower fact references instead.
   return {cards:selected,scope:c.analysis_scope,domain,card_count:selected.length,read_count:1,
     suggested_context_limit:max_cards,requires_pagination:selected.length>max_cards,review_scope:'source_and_contract_only'};
+}
+
+// Additive guard: existing dictionary-only drafts keep their original contract.
+// This checks evidence bindings, never the semantic truth of a conclusion.
+export function validateReadingBindings({draft,knowledge_cards,candidates,active}) {
+  if(draft.status!=='ok')return;
+  for(const claim of draft.claims.filter(c=>c.nature==='traditional_interpretation')) {
+    const cited=(claim.knowledge_card_refs??[]).map(ref=>knowledge_cards.find(card=>card.card_id+'@'+card.version===ref));
+    const rules=cited.filter(card=>card?.binding?.role==='reading');
+    if(!rules.length)continue;
+    const allowed=new Set(rules.flatMap(card=>card.fact_requirements));
+    need(claim.basis_refs?.length>0&&claim.basis_refs.every(ref=>allowed.has(ref)),'READING_PRECISE_BASIS_REQUIRED');
+    textReading(claim);
+    if(claim.claim_id===draft.answer?.primary_claim_id) {
+      need(candidates.every(candidate=>rules.some(card=>card.binding.candidate===candidate&&card.binding.layer===active)),
+        'READING_PRIMARY_COVERAGE');
+    }
+  }
+}
+function textReading(claim) {
+  need(typeof claim.counter_reading==='string'&&claim.counter_reading.trim(),'READING_COUNTER_REQUIRED');
+  need(Array.isArray(claim.conditions)&&claim.conditions.length>0&&claim.conditions.every(x=>typeof x==='string'&&x.trim()),'READING_CONDITIONS_REQUIRED');
 }
 
 function relatedPalaces(facts,domain,layer) {

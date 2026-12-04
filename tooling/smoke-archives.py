@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import hashlib,json,os,stat,subprocess,zipfile
 root=Path(__file__).resolve().parents[1];node=subprocess.check_output(['node','-p','process.execPath'],text=True).strip()
-inputs=json.loads(subprocess.check_output([node,'--input-type=module','-e',"import {reviewInput} from './tests/fixtures/synthetic/native-inputs.mjs';import {ziweiReview} from './tests/fixtures/synthetic/ziwei-input.mjs';console.log(JSON.stringify({bazi:reviewInput('bazi'),meihua:reviewInput('meihua'),ziwei:ziweiReview()}));"],cwd=root,text=True))
+inputs=json.loads(subprocess.check_output([node,'--input-type=module','-e',"import {reviewInput} from './tests/fixtures/synthetic/native-inputs.mjs';import {ziweiReview} from './tests/fixtures/synthetic/ziwei-input.mjs';import {fullInput} from './tests/fixtures/synthetic/reading-v1.4.mjs';console.log(JSON.stringify({bazi:reviewInput('bazi'),meihua:reviewInput('meihua'),ziwei:ziweiReview(),readings:{bazi:fullInput('bazi'),ziwei:fullInput('ziwei')}}));"],cwd=root,text=True))
 checks=json.loads((root/'reports/skill-package-checks.json').read_text());build=json.loads((root/'reports/build-report.json').read_text());report={'scope':'actual four ZIPs, clean directories, synthetic native CLI; not product installation or model evaluation','source_digest':checks['source_digest'],'packages':{}}
 for name,entry in build['packages'].items():
  archive=root/entry['archive'];expected=checks['packages'][name]['files'];method={'analyze-bazi':'bazi','analyze-ziwei':'ziwei','cast-meihua':'meihua'}.get(name)
@@ -35,6 +35,29 @@ for name,entry in build['packages'].items():
    reject=subprocess.run([node,'scripts/run-verified.mjs','--once'],cwd=directory,input=json.dumps(bad)+'\n',capture_output=True,text=True,timeout=35,env=env)
    assert reject.returncode==2 and json.loads(reject.stdout)['code']=='INPUT_PREFLIGHT_FAILED'
    specifics={'native_exit_code':0,'successful_run_reused':True,'unsupported_prediction_scope_rejected':True}
+   if method in ('bazi','ziwei'):
+    reading_script="""
+import fs from 'node:fs';
+import {createProfile} from './scripts/profile.mjs';
+import {ReviewSession} from './scripts/_runtime/session-host.mjs';
+const input=JSON.parse(fs.readFileSync(0,'utf8')),session=new ReviewSession(await createProfile());
+const subject_ref=session.store.registerSubject('Synthetic');
+const event_ref=session.store.registerEvent(subject_ref,'Synthetic',{reason:'Independent conditional reading ZIP check'});
+const c=session.open({...input,subject_ref,event_ref,proposition_id:'synthetic-reading'}),q={case_id:c.case_id,task_id:c.tasks[0].task_id};
+await session.handle({op:'compute',...q});
+const knowledge=await session.handle({op:'knowledge',...q}),draft=session.factDraft(q.case_id,q.task_id);
+const rules=knowledge.cards.filter(c=>c.binding?.role==='reading'&&c.binding.layer===knowledge.reading.active_layer);
+const rule=rules[0];if(!rule)throw Error('Conditional rules missing from standalone ZIP');
+draft.claims.push({claim_id:'main',nature:'traditional_interpretation',binding:draft.binding,text:'Synthetic contract-only conditional reading.',direction:'mixed',basis_refs:rule.fact_requirements,knowledge_card_refs:[rule.card_id+'@'+rule.version],counter_reading:'Synthetic competing reading.',conditions:['Synthetic condition.']});
+draft.answer={primary_claim_id:'main',counter_reading:'Synthetic competing reading.',change_conditions:['Synthetic change condition.'],next_step_claim_id:null};
+await session.handle({op:'finalize',...q,draft});
+draft.claims.at(-1).text+=' Revised without a second cast.';await session.handle({op:'finalize',...q,draft});
+console.log(JSON.stringify({layer:knowledge.reading.active_layer,candidates:knowledge.reading.candidates.length,runs:session.store.records(c.case_id).length,revisions:session.store.interpretationHistory(c.case_id,q.task_id).length}));
+"""
+    reading=subprocess.run([node,'--input-type=module','-e',reading_script],cwd=directory,input=json.dumps(inputs['readings'][method]),capture_output=True,text=True,timeout=35,env=env)
+    assert reading.returncode==0,(reading.stdout,reading.stderr)
+    assert json.loads(reading.stdout)=={'layer':'yearly','candidates':1,'runs':1,'revisions':2}
+    specifics['conditional_reading_roundtrip']=True
    if method=='ziwei':
     focused_script="""
 import fs from 'node:fs';

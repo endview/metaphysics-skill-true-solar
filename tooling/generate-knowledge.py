@@ -15,9 +15,9 @@ def card(cid,method,meaning,refs,src,pre=None,counter=None,**kw):
   use_policy='Conditional traditional reflection only. State supporting structure, a counter-reading, and relevant real-world evidence.',**kw)
 def save(skill,cards):
  d=R/'skills'/skill/'knowledge';d.mkdir(exist_ok=True)
- (d/'cards.json').write_text(json.dumps(dict(schema='metaphysics.knowledge-cards.v1',version='1.0.0',cards=cards),ensure_ascii=False,indent=2)+'\n')
+ (d/'cards.json').write_text(json.dumps(dict(schema='metaphysics.knowledge-cards.v1',version='1.0.0',cards=cards),ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
  # Entries describe sources, not a bundled full-text corpus.
- (d/'SOURCES.md').write_text('# Source and licensing review\n\nThe cards contain original concise abstractions, not source transcriptions. Sources support how a tradition describes a symbol, never real-world prediction validity. Each card includes source location, limitations and a counter-reading. Project additions are AGPL-3.0-only. Classical texts are public-domain content; no modern editorial text is copied. Modern iztro pages are cited for short conceptual labels only; their full text is not redistributed or relicensed.\n\nReviewed 2026-09-06. Review is an engineering/source review, not independent empirical or human expert certification.\n')
+ (d/'SOURCES.md').write_text('# Source and licensing review\n\nThe cards contain original concise abstractions, not source transcriptions. Sources support how a tradition describes a symbol, never real-world prediction validity. Each card includes source location, limitations and a counter-reading. Project additions are AGPL-3.0-only. Classical texts are public-domain content; no modern editorial text is copied. Modern iztro pages are cited for short conceptual labels only; their full text is not redistributed or relicensed.\n\nReviewed 2026-09-06. Review is an engineering/source review, not independent empirical or human expert certification.\n',encoding='utf-8',newline='\n')
 # Bazi framework, not an automated uniform auspiciousness score.
 b=[]
 for cid,theme,meaning in [
@@ -79,6 +79,9 @@ for domain in ['career','migration','resources','relationships']:
  ['/candidates/groups/{group}/facts/{layer}'],[source(BASE+'analyze-ziwei/references/domain-map.md',domain),source(BASE+'analyze-ziwei/references/interpretation-workflow.md','Domain interpretation workflow')],
  selector={'kind':'domain','domain':domain},scopes=['traditional_structure','annual_cycle','multi_year_stage']))
 save('analyze-ziwei',z)
-with (R/'skills/analyze-ziwei/knowledge/SOURCES.md').open('a',encoding='utf-8') as handle:
+with (R/'skills/analyze-ziwei/knowledge/SOURCES.md').open('a',encoding='utf-8',newline='\n') as handle:
  handle.write('\nThe v1.3 career-rules.json file contains project-authored comparison procedures, not additional classical star-combination verdicts. Its authoritative guide is references/career-reading.md. Individual star and transformation labels still use cards.json and their existing sources. Rule binding, candidate coverage and layer checks certify reference integrity only; the authored examples are not measured model outputs or real-world prediction validation.\n')
 print('Knowledge cards:',len(b),len(m),len(z),'total',len(b)+len(m)+len(z))
+for skill in ['analyze-bazi','analyze-ziwei']:
+ with (R/'skills'/skill/'knowledge/SOURCES.md').open('a',encoding='utf-8',newline='\n') as handle:
+  handle.write('\nThe v1.4 reading-rules.json procedures are project-authored conditional comparisons, documented in references/reading-rules.md and bound at runtime to exact candidate/layer facts. They add no newly transcribed ancient verdicts or commercial articles. Reviewed 2026-12-05 for source attribution, conditions and inference limits; no independent expert or empirical certification. The 102 dictionary/framework cards remain separate from these seven procedures.\n')

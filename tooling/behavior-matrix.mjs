@@ -1,6 +1,8 @@
 // External-model acceptance harness. No model credentials or synthetic evaluator are bundled.
 import fs from 'node:fs/promises';import path from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';import {sourceManifest} from './source-manifest.mjs';import {need,digest} from '../runtime-src/common.mjs';
+import {readingScenarios} from '../tests/fixtures/synthetic/reading-v1.4.mjs';
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url))),args=process.argv.slice(2),set=JSON.parse(await fs.readFile(path.join(root,'tests/behavior/scenarios.json'),'utf8'));
+set.scenarios.push(...readingScenarios);
 const report={schema:'metaphysics.behavior-matrix.v1',started_at:new Date().toISOString(),source_digest:(await sourceManifest(root)).digest,scenario_digest:digest(set),data_kind:'synthetic_only',status:'not_run',rows:[],critical_violations:null,production_accepted:false};
 if(args.length){
  need(args.length===2&&args[0]==='--adapter','USAGE_ADAPTER');const adapter=await import(pathToFileURL(path.resolve(args[1])).href);

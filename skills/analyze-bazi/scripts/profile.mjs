@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {clone,digest,need,plain,text} from './_runtime/common.mjs';
 import {parseLocal} from './_runtime/time-context.mjs';
 import {exactKeys,verifyPackageSources,onlyCalculationDraft,projectStandardClaims,buildStandardChild,validateStandardChild} from './_runtime/native-utils.mjs';
+import {selectBaziReading,validateBaziReading} from './reading.mjs';
 const STEMS='\u7532\u4e59\u4e19\u4e01\u620a\u5df1\u5e9a\u8f9b\u58ec\u7678';
 const BRANCHES='\u5b50\u4e11\u5bc5\u536f\u8fb0\u5df3\u5348\u672a\u7533\u9149\u620c\u4ea5';
 const TG=['\u6bd4\u80a9','\u52ab\u8d22','\u98df\u795e','\u4f24\u5b98','\u504f\u8d22','\u6b63\u8d22','\u4e03\u6740','\u6b63\u5b98','\u504f\u5370','\u6b63\u5370'];
@@ -120,10 +121,12 @@ export async function createProfile(root=new URL('../',import.meta.url)) {
     source_files:source.files,source_digest:source.digest,native_schema:'bazi.provided-review.v1 (contains unchanged schemaVersion:1.0.0)',
     child_schema:'metaphysics.standard-child.v1',production_ready:false,timeout_ms:5000,max_output_bytes:8388608,
     preflight:(input,c)=>{try{prepare(input,c);return [];}catch(e){return [e.code||e.message];}},prepareInput:prepare,
-    validateNative:validateBaziNative,factDefinitions:baziFacts,validateDraft:({draft,c,t,payload})=>{
+    selectKnowledge:(payload,c,options)=>selectBaziReading(fileURLToPath(root),payload,c,options),
+    validateNative:validateBaziNative,factDefinitions:baziFacts,validateDraft:({draft,c,t,payload,knowledge_cards})=>{
       if(['structural_review','calculation_review'].includes(c.analysis_scope)) return onlyCalculationDraft({draft,c});
       if(t.method==='bazi') need(payload.evidence.time_basis.verification_status==='user_declared','UNCONFIRMED_SOLAR_SOURCE');
       need(draft.status!=='ok'||draft.claims.some(x=>x.nature==='traditional_interpretation'),'INTERPRETATION_REQUIRED');
+      validateBaziReading({draft,c,payload,knowledge_cards});
     },projectClaims:projectStandardClaims,
     buildChild:args=>buildStandardChild({...args,uncertainty:['Provided pillars are not independently recalculated from birth data.'],
       limitations:['Structural checking is not calendrical chart verification. Strength, climate, patterns and useful-god readings are conditional, source-tagged interpretations, not verified predictions.']}),
