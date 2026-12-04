@@ -2,7 +2,7 @@
 
 在分支上修改源码，通过 Pull Request 合并到 `main`。`Reliability validation and release` 工作流在 Linux、Windows、macOS 上使用 `.node-version` 指定的 Node.js 和固定 Python 依赖运行完整工程验证。
 
-正常推送只验证。当前源码为 1.4.0 本地候选，尚未发布；内容盲评状态见[验收记录](docs/v1.4-reading-acceptance.md)。得到明确发布授权后，在工作流手动运行界面选择 main 并勾选 publish_release。验证成功后，发布任务在 Linux 上重新构建四个独立 Skill ZIP、网页版文本总包、完整源码与验证记录，再创建 v1.4。内容来自 `docs/releases/v1.4.md`。
+正常推送只验证。当前源码版本为 1.4.0，发布目标为 v1.4；实际状态与附件以 [Release 页面](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.4)为准，内容盲评状态见[验收记录](docs/v1.4-reading-acceptance.md)。得到明确发布授权后，在工作流手动运行界面选择 main 并勾选 publish_release。验证成功后，发布任务在 Linux 上重新构建四个独立 Skill ZIP、网页版文本总包、完整源码与验证记录，再创建 v1.4。内容来自 `docs/releases/v1.4.md`。
 
 旧 v1.0、v1.1、v1.2、v1.3 的标签、说明与附件保留；发布程序不会改写历史版本。
 

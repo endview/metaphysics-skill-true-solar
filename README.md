@@ -6,7 +6,7 @@
 
 **[开始使用](docs/installation.md)** · [AI 网页读盘](docs/web-usage.md) · [看一个梅花示例](docs/examples.md) · [AI 维护导航](AGENTS.md)
 
-[![Release](https://img.shields.io/badge/release-v1.3-315b58)](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.3)
+[![Release](https://img.shields.io/badge/release-v1.4-315b58)](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.4)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-555)](LICENSE)
 
 ## 选一个方法
@@ -24,7 +24,7 @@
 
 **Gemini、ChatGPT、Claude 等网页聊天：** 使用 [web 目录](web/INSTRUCTIONS.md)的单文件规则，附上已有盘面即可读盘。无执行工具时不假装已经排盘；资料不够只问缺项。上传规则不代表平台原生安装了 Skill。
 
-**[下载已发布的 v1.3](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.3)**。当前源码为 **1.4.0 本地候选**，尚未发布；本地 Skill ZIP 可[自行构建](docs/development.md)，网页文件随源码生成。跨宿主说明依据公开目录约定整理，不代表逐产品认证。
+**[下载 v1.4](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.4)**：提供四个独立 Skill、网页版规则和完整源码。当前源码版本为 **1.4.0**，也可[自行构建](docs/development.md)。跨宿主说明依据公开目录约定整理，不代表逐产品认证。
 
 v1.4 区分全盘、专题和单事，八字增加三条条件读法，紫微增加四条主题比较程序；合参按事业、资源、关系和阶段组织，第二方法补条件或反证。见[全盘、窄问和缺资料成稿](docs/reading-v1.4-examples.md)。v1.3 的[紫微事业焦点](docs/ziwei-career-examples.md)继续保留；算法与真太阳时口径不变。工程检查不能代替尚未运行的[真实模型盲评](docs/v1.4-reading-acceptance.md)。
 

@@ -1,6 +1,6 @@
 # Repository navigation for AI contributors
 
-This repository contains four self-contained Agent Skills. Start with [README](README.md), [current usage](docs/usage.md) and [release status](docs/release-status.md). v1.4 is a local candidate adding reading modes, topic synthesis and conditional evidence procedures; v1.3 focused Ziwei career contracts remain supported. Engineering checks do not certify writing quality, prediction accuracy or product installation.
+This repository contains four self-contained Agent Skills. Start with [README](README.md), [current usage](docs/usage.md) and [release status](docs/release-status.md). v1.4 adds reading modes, topic synthesis and conditional evidence procedures; v1.3 focused Ziwei career contracts remain supported. Engineering checks and release publication do not certify writing quality, prediction accuracy or product installation.
 
 ## Edit the source
 
