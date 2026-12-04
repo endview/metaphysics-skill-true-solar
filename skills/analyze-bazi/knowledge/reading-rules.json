@@ -1,0 +1,34 @@
+{
+  "schema": "bazi.reading-rules.v1",
+  "version": "1.0.0",
+  "authorship": "Project-authored conditional reading procedures; not quoted classical verdicts or an empirical outcome model.",
+  "rules": [
+    {
+      "id": "food-wealth",
+      "tradition_profile": "ziping-output-resources-conditional-v1",
+      "trigger": "The selected natal/stage layer contains 食神 and 正财 or 偏财, exposed or hidden. Presence selects a question, not a formed pattern.",
+      "meaning": "先分辨食神与财是透干还是藏支、是否有根，再看月令、日主承载及印比支持。条件接得上，才可把专业产出换取报酬列为主读法；财源形成与承担工作量、保留净回报分开判断。食神和财并见不自动成立食神生财格，财多不自动可得财，不能只数十神数量。",
+      "counter_readings": ["若输出泄身、财耗与支持不相称，增加订单可能先增加负荷，未必增加可支配回报。", "藏而未透、印制食、竞争关系或季节条件可能使产出到报酬的链条不完整；此时先解释缺哪一环。"],
+      "not_inferable": ["实际利润、具体收入、创业成败、人格能力或招聘适配。"],
+      "use_policy": "回答产出靠什么、承接需什么支持；现实成本未知时只给待核问题，不宣称已亏损或已接单。"
+    },
+    {
+      "id": "climate-strength",
+      "tradition_profile": "ziping-climate-and-strength-separated-v1",
+      "trigger": "Natal month branch is 亥、子、丑 or 巳、午、未. This is a seasonal discussion gate, not a calculated climate diagnosis.",
+      "meaning": "寒暖燥湿先从月令和全局透藏讨论，旺衰另看根气、支持、制泄。冬月可提出温暖的调候问题，夏月可提出炎燥的调候问题，但须由全局反证修正；调候需要某五行，不能直接宣布它也是扶抑、格局和所有岁运的共同用神。给长处及其发挥条件，不能把身弱写成能力差。",
+      "counter_readings": ["全局已有相应调节或另一目标更受约束时，追加同类元素未必改善扶抑或格局。", "月令只是起点；冬月不等于全局一律寒湿，夏月不等于全局一律燥热。"],
+      "not_inferable": ["身体病症、确定用神、按颜色方位改运或从季节直接推职业。"],
+      "use_policy": "分别命名调候判断与扶抑判断，指出它们一致或不同的具体条件；未完成判断就保留两种目标。"
+    },
+    {
+      "id": "combine-transform",
+      "tradition_profile": "ziping-relation-existence-before-transformation-v1",
+      "trigger": "A native five/six combination or complete three-harmony/meeting is present using only the selected layer and its backgrounds.",
+      "meaning": "逐项定位组合成员及其所在层，先承认合或完整关系的存在，再检查月令、化神、根气、争合与冲破等所选流派条件。未逐项成立，只能谈联系、牵制或待核化象，不把丙辛合自动写成已化水，也不把三合齐全自动写成全盘改性。岁运补出的关系只属于该层，不回写为原局已有。",
+      "counter_readings": ["并见其他竞争或冲破关系时，合而受绊、各保原性仍是竞争读法。", "不同流派的合化条件不一致；未声明判据时不能借一个关系名称直接定吉凶。"],
+      "not_inferable": ["关系存在即成功或失败、隐秘感情事实、补造刑破暗合与神煞。"],
+      "use_policy": "明确区分检测事实、传统条件判断与生活含义；同一关系不按多个字段重复计票。"
+    }
+  ]
+}

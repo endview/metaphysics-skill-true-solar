@@ -2,7 +2,7 @@
 
 # 玄学解读 Skills
 
-八字、紫微斗数、梅花易数 AI 技能包。可在本地助手中调用工具，也可在 AI 网页中解读已有盘面。围绕具体问题，先给结论，再说明依据、反证和改判条件。
+八字、紫微斗数、梅花易数 AI 技能包。可在本地助手中调用工具，也可在 AI 网页中解读已有盘面。全盘给有依据的各领域结论，单事直接答选项，再说明依据、反证和下一步。
 
 **[开始使用](docs/installation.md)** · [AI 网页读盘](docs/web-usage.md) · [看一个梅花示例](docs/examples.md) · [AI 维护导航](AGENTS.md)
 
@@ -24,9 +24,9 @@
 
 **Gemini、ChatGPT、Claude 等网页聊天：** 使用 [web 目录](web/INSTRUCTIONS.md)的单文件规则，附上已有盘面即可读盘。无执行工具时不假装已经排盘；资料不够只问缺项。上传规则不代表平台原生安装了 Skill。
 
-**[下载 v1.3](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.3)**，或直接使用仓库中的网页文件。本地 Skill ZIP 也可[自行构建](docs/development.md)，源码版本为 1.3.0。跨宿主说明依据公开目录约定整理，不代表逐产品认证。
+**[下载已发布的 v1.3](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.3)**。当前源码为 **1.4.0 本地候选**，尚未发布；本地 Skill ZIP 可[自行构建](docs/development.md)，网页文件随源码生成。跨宿主说明依据公开目录约定整理，不代表逐产品认证。
 
-v1.3 专门深化紫微事业解读：同一张盘，区分“职责是否适配”“是否已正式授权”“怎样分工”等具体问题，引用实际宫星和时间层，逐候选给出判断。见[三问与边界样例](docs/ziwei-career-examples.md)。八字、梅花沿用 v1.2 的解读与计算行为。
+v1.4 区分全盘、专题和单事，八字增加三条条件读法，紫微增加四条主题比较程序；合参按事业、资源、关系和阶段组织，第二方法补条件或反证。见[全盘、窄问和缺资料成稿](docs/reading-v1.4-examples.md)。v1.3 的[紫微事业焦点](docs/ziwei-career-examples.md)继续保留；算法与真太阳时口径不变。工程检查不能代替尚未运行的[真实模型盲评](docs/v1.4-reading-acceptance.md)。
 
 ## 一段回答，应该说清什么
 
@@ -46,6 +46,7 @@ v1.3 专门深化紫微事业解读：同一张盘，区分“职责是否适配
 |---|---|
 | [使用协议](docs/usage.md) | 本地会话、分支续接、事实与解读校验 |
 | [回答要求](docs/answer-guide.md) | 主判断、反证、改判条件与可选评分 |
+| [v1.4 阅读验收](docs/v1.4-reading-acceptance.md) | 全盘覆盖、差异结论、合参增量与盲评边界 |
 | [版本状态](docs/release-status.md) | 已实现与仍未完成的验收 |
 | [开发与构建](docs/development.md) | 锁定环境、检查命令和发布流程 |
 | [v1.2 优化计划](docs/v1.2-optimization-plan.zh-CN.md) | 本版取舍与后续范围 |

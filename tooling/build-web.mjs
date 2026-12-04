@@ -6,10 +6,10 @@ import {sha256} from '../runtime-src/common.mjs';
 
 const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const methods={
-  'analyze-bazi':{title:'八字',refs:['analysis-workflow','ten-stems-and-ten-gods','branch-hidden-stems','relationships','charting-boundaries','compatibility']},
-  'analyze-ziwei':{title:'紫微斗数',refs:['career-reading','domain-map','profiles','interpretation-workflow','candidate-sensitivity','facts-schema']},
+  'analyze-bazi':{title:'八字',refs:['analysis-workflow','reading-rules','ten-stems-and-ten-gods','branch-hidden-stems','relationships','charting-boundaries','compatibility']},
+  'analyze-ziwei':{title:'紫微斗数',refs:['career-reading','reading-rules','domain-map','profiles','interpretation-workflow','candidate-sensitivity','facts-schema']},
   'cast-meihua':{title:'梅花易数',refs:['interpretation','protocol']},
-  metaphysics:{title:'多方法编排',refs:['capability-registry','method-registry']}
+  metaphysics:{title:'多方法编排',refs:['capability-registry','method-registry','topic-synthesis']}
 };
 const read=relative=>fs.readFile(path.join(root,relative),'utf8');
 const sourceUrl=relative=>'https://github.com/endview/metaphysics-skill-true-solar/blob/main/'+relative;
@@ -38,6 +38,12 @@ export async function buildWebFiles(){
         blocks.push(`### ${card.card_id}\n\n${card.selector?JSON.stringify(card.selector):conditions.join('; ')}\n\n${card.meaning}\n\n`+card.sources.map(s=>`来源：[${s.locator}](${s.reference})。${s.license}`).join('\n'));
       }
       blocks.push(await section(`skills/${name}/knowledge/SOURCES.md`));
+      if(['analyze-bazi','analyze-ziwei'].includes(name)){
+        const relative=`skills/${name}/knowledge/reading-rules.json`,raw=await read(relative);sources[relative]=sha256(raw);
+        blocks.push('## 条件比较程序\n\n项目编写的读法。前提只开启比较，不等于格局成立或事件发生；无工具时按可见盘面核对，不伪造程序卡实例。');
+        for(const rule of JSON.parse(raw).rules)blocks.push('### '+rule.id+'\n\n'+(rule.trigger??'取证宫位：'+rule.targets.join(', '))+'\n\n'+rule.meaning+'\n\n'+
+          [...rule.counter_readings,...rule.not_inferable,rule.use_policy].map(s=>'- '+s).join('\n'));
+      }
       if(name==='analyze-ziwei'){
         const relative='skills/analyze-ziwei/knowledge/career-rules.json',raw=await read(relative);sources[relative]=sha256(raw);
         blocks.push('## 事业问题规则\n\n项目编写的比较程序，不是古籍组合断语或成功率模型。');
@@ -47,7 +53,7 @@ export async function buildWebFiles(){
     }
     files[`${name}.md`]=blocks.join('\n\n---\n\n')+'\n';
   }
-  files['INSTRUCTIONS.md']=`# 网页入口指令\n\n版本 ${version}。选择同目录中对应方法的 Markdown，上传为知识文件或粘贴到当前聊天，再提供问题和盘面。文件过长时，优先使用项目知识库或按章节提供。\n\n可复制的指令：\n\n> 请按我提供的方法文件解读已有盘面。第一段回答原问题，说明更偏哪一种结果，或明确为什么不可判。然后给本盘具体依据、最强反证、改判条件和有现实依据的一步行动。无执行工具就不要声称重新排盘或校验；只补问真正缺的盘面字段，追问复用同一盘。\n\n八字用 analyze-bazi.md；紫微用 analyze-ziwei.md；梅花用 cast-meihua.md。多方法用 metaphysics.md 协调，并分别提供各方法盘面。上传文件不代表模型已完整读取，也不代表产品原生支持 Skill。\n`;
+  files['INSTRUCTIONS.md']=`# 网页入口指令\n\n版本 ${version}。选择同目录中对应方法的 Markdown，上传为知识文件或粘贴到当前聊天，再提供问题和盘面。文件过长时，优先使用项目知识库或按章节提供。\n\n可复制的指令：\n\n> 请按我提供的方法文件解读已有盘面。先从原话判断全盘、专题或单事：全盘先给总断，再覆盖有依据的事业、财务、关系和阶段等不同结论；专题围绕领域；单事直接答选项。给具体依据、最强反证、改判条件和可用的下一步，没有依据就明确缺项。多方法按主题说明第二方法新增的条件或反证。无执行工具不要声称重新排盘或校验；只补问真正缺的字段，追问复用同一盘。\n\n八字用 analyze-bazi.md；紫微用 analyze-ziwei.md；梅花用 cast-meihua.md。多方法用 metaphysics.md 协调，并分别提供各方法盘面。上传文件不代表模型已完整读取，也不代表产品原生支持 Skill。\n`;
   const manifest={version,kind:'text_reading_guides',sources,files:Object.fromEntries(Object.entries(files).map(([name,text])=>[name,{sha256:sha256(text),bytes:Buffer.byteLength(text)}]))};
   files['manifest.json']=JSON.stringify(manifest,null,2)+'\n';return files;
 }

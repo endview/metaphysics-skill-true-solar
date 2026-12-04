@@ -18,7 +18,7 @@ description: 可靠执行八字结构检查及有依据、有限度的传统解�
 
 ## 按需引用
 
-十神先读[十干与十神](references/ten-stems-and-ten-gods.md)，藏干读[藏干](references/branch-hidden-stems.md)，合冲害读[关系](references/relationships.md)，时间与起运读[边界](references/charting-boundaries.md)。解读先读[分析工作流](references/analysis-workflow.md)，关系主题读[合盘](references/compatibility.md)，交付读[输出契约](references/output-contract.md)。程序按需选取 `knowledge/cards.json`，不要整库注入上下文。
+十神先读[十干与十神](references/ten-stems-and-ten-gods.md)，藏干读[藏干](references/branch-hidden-stems.md)，合冲害读[关系](references/relationships.md)，时间与起运读[边界](references/charting-boundaries.md)。解读先读[分析工作流](references/analysis-workflow.md)，产出与财务、调候或合化问题再读[条件读法](references/reading-rules.md)，关系主题读[合盘](references/compatibility.md)，交付读[输出契约](references/output-contract.md)。程序按盘面选择框架卡和条件卡，不要整库注入上下文。
 
 ## 解读
 
@@ -28,6 +28,6 @@ description: 可靠执行八字结构检查及有依据、有限度的传统解�
 
 使用知识卡起草条件式解释并提交 finalize；指出至少一个反证和现实替代解释。妻星/夫星仅在用户主动选择角色化传统视角时采用。现实建议依据真实材料；不用于招聘筛选、诊断或保证录用。
 
-工具模式正式解读的 draft 必须包含 answer，主判断引用已校验的 traditional_interpretation 主张。只写与原问题有关的结构，不按十神逐项写通用评价。倾向分可选，口径见回答要求；不得换算为成功率。
+从原话区分全盘、专题和单事。全盘保留有依据的事业、财务、关系与阶段等不同判断；单事直接回答选项，不按十神逐项评价。工具模式 draft 必须包含 answer；它选总主线，不限制其他主张数量。引用新条件卡须绑定候选与层级、给反证和条件。倾向分可选，口径见回答要求；不得换算为成功率。
 
 普通答复给主要倾向、关键事实、限制和现实行动，完整 JSON 留给审计。脚本、引用或校验失败时停止依赖该结果的解释，不手算补齐。

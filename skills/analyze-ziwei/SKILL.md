@@ -16,6 +16,8 @@ description: 以统一真太阳时、版本化且可追溯的协议排出或校�
 
 正式解读另在 method_inputs.interpretation.domain 固定 career、relationships、migration、resources 或 general；general 只用于用户要求阶段主轴或全局。工具按领域筛选目标宫、相关三方四正和命身背景的知识卡，起草与 finalize 共用该范围，不能看完结果后换领域。事实审阅不要求此字段。
 
+全盘读[主题取证](references/reading-rules.md)：命身与官财分别回答能力发挥、职责和资源，收入来源与留存分开，关系与阶段各有独立判断；缺证据就说明缺项，不强填十二宫。general 增加按主题、候选和时间层绑定的比较卡，不预设吉凶，也不替代事业 focus。
+
 事业问题先读[事业焦点与取证](references/career-reading.md)，由助手从原话选定可选的 interpretation.focus：role_fit（职责适配）、formal_authority（正式授权）、delivery_balance（交付分工）、environment_choice（环境选择）、stage_priority（阶段重心）。不把英文选项丢给用户；问题含糊且会改变读法时才补问。只需概览或旧调用没有 focus 时，保留原 domain 路径。stage_priority 需要已给的大限或流年层。
 
 轻量 profile 和 manifest → 来源与输入预检 → 最多 64 个组合候选 → 校验引擎分块及整体摘要 → 调用保留的 iztro 2.5.8 → 原生事实盘验证。预检不足不实例化重型引擎；进程级超时覆盖整个原生计算。VM 仅隔离配置，不是安全沙箱。完整性失败时停止，不手工安星。

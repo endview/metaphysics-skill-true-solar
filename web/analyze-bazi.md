@@ -1,6 +1,6 @@
 # 八字：网页读盘指引
 
-版本 1.3.0。本文件供只能读文本的 AI 聊天使用，是规则资料，不是一次排盘结果。已安装工具的宿主应使用原 Skill。
+版本 1.4.0。本文件供只能读文本的 AI 聊天使用，是规则资料，不是一次排盘结果。已安装工具的宿主应使用原 Skill。
 
 来源为本仓库的维护文档，按 AGPL-3.0-only 分发；第三方资料归属沿用 [NOTICE](https://github.com/endview/metaphysics-skill-true-solar/blob/main/NOTICE.md)。
 
@@ -36,21 +36,45 @@
 
 本地 compute 后可以调用 reading_packet，取得缩减的盘面与版本信息。它默认不导出对象标签、原始出生记录、地点和经度；问题原文仍可能含个人信息，转发前由用户检查。导入方保留来源为导入资料，不因含有摘要或版本号就视为本轮核验。网页不具备本地事件锁或持久去重保证。
 
-先给主判断，再给具体依据、反证和行动。只有盘面已齐时才解读，不能把“工具不可用”写成三段空泛建议。
+按回答指南区分全盘、专题与单事。全盘保留各有依据的领域结论；多方法按主题归属判断，不把导入资料称为本轮校验。只收到一个方法时先交付这一部分，列明另一部分缺什么，不补造另一张盘。只有相关盘面已齐的部分才解读，不能把“工具不可用”写成三段空泛建议。
 
 ---
 
 <!-- source: docs/answer-guide.md -->
 
-# 先回答，再给依据
+# 按问题展开，先回答再给依据
 
 首段直接答原问题。问两种走向时，说明更偏哪一种、为什么另一种较弱。证据相当就说分不出；缺资料就说缺哪项。不要用“机会与挑战并存”“保持积极、主动沟通”代替判断。资料不支持时，不为了显得果断而选边。
 
-紧接着引用能区分选项的本盘结构，给最强反证和改判条件。保留用户问题的对象、成功标准和时间范围。现实信息只按现实来源使用，不能把用户说过的经历包装成命盘算出的事实。来源、版本和完整事实块放在主要答复之后。
+## 先选阅读模式
+
+从用户原话判断，不把模式菜单交给用户。模式是交付方式，不是新的排盘参数；追问变窄时复用已冻结的盘。
+
+| 请求 | 展开方式 |
+|---|---|
+| “分析命盘”“八字紫微结合看” | 全盘。短总断后覆盖有依据的不同问题：总格局、优势及代价、事业、收入来源与留存、关系、阶段与当下取舍。不是固定标题表，也没有三条结论上限。 |
+| “看事业”“看看感情” | 专题。在该领域内区分真正不同的问题，不顺带扩展所有领域。事业可区分专业产出、项目牵头、人员管理和正式权限。 |
+| “要不要接？”“和刚才那个比呢？” | 单事或追问。先答选项，再给关键依据、最强另一读法和一个下一步。不要重新交付整盘。梅花通常沿用此模式及本卦→体用→动爻→变卦的顺序。 |
+
+全盘的开头要有鲜明的主线，例如“这张盘更突出哪种能力，发挥它要付出什么代价”，随后交付各领域独立的判断。不能为了简明，只留事业、把其他有证据的领域删掉；也不能为了凑齐栏目，对无依据的领域编结论。用户明确问了但资料不足的部分，说明缺项如何影响判断，先交付能完成的部分。
+
+## 一段话增加一个判断
+
+“财帛有动象、资源变化大、钱财流动”是同义重复。收入靠什么形成、为什么未必留得下、什么合作条件影响净回报，才是不同的问题。每段先写该问题的判断，再用能区分读法的本盘结构解释；另一结构、候选或现实条件确实会改变判断时，说明它改变哪一项。不把同一结构换成三个近义词当作证据增量。
+
+长处与代价成对说明，但不机械制造“一好一坏”。强弱、调候、格局分别判断；有输出或资源主题，不能跳到创业、晋升或收入金额。感情读自己的期待、投入和安排，不给未出现的伴侣编品性。阶段写清“原来怎样、所给岁运多了什么”；没有阶段资料就不预告未来十年。
+
+保留用户问题的对象、成功标准和时间范围。现实信息只按现实来源使用，不能把用户说过的经历包装成命盘算出的事实。没有现实背景时，写“如果你发现……”或“可以观察……”，不用“你已经……”。来源、版本和完整事实块放在主要答复之后；解释边界集中交代一次，影响具体判断的缺项放在相关段落，不逐段重复免责声明。
 
 八字只展开与所问有关的结构，不逐项介绍十神。紫微先选问题领域和本命／大限／流年，再读目标宫、三方四正、四化和命身背景；不要列十二宫通用描述。梅花保留本卦、体用、动爻、变卦的先后顺序，多义时选最多两种读法并给出主次。多方法分歧原样说明，不投票、不平均分数。
 
-建议只写用户能做的一步，并说明它与已知情况的关系。没有现实材料时，可以指出要核实什么，不能自行补造预算、承诺或成功标准。用户只要事实核对时，只交事实，不加预测。
+单事给一个最有区分度的下一步；全盘可以给各领域不同的观察点，末尾指出眼下优先核实或尝试哪件事、什么反馈会改变建议。没有现实材料时，可以指出要核实什么，不能自行补造预算、承诺或成功标准，也不把条件式观察点冒充已验证的行动主张。用户只要事实核对时，只交事实，不加预测。
+
+## 多方法按主题合参
+
+交付按事业、资源、关系、阶段等用户问题组织，避免先一篇八字、再一篇紫微。只使用各分支已校验的 claims；每段能追溯到方法、主张 ID、候选和时间层。可在审阅笔记维护这些关联，不向 draft 增塞未登记字段。
+
+第二方法应增加定位、条件或反证。例如八字说明产出与报酬的关系，紫微进一步分辨亲自执行与资源调配；若只是换词复述，不另加一段。只能由一法支持的判断就归属这一法。两法窗口不同，分别说明；立春年与农历年不能因同为某公历年就叫互证。冲突保留差异，不投票或平均分。主路由不读原生盘面替另一分支现编断语；没有独立模型隔离仍保持 blocked_isolation，主题编排不改变组合状态。
 
 ## 本地正式解读的 answer
 
@@ -67,7 +91,7 @@
 
 primary_claim_id 指向 traditional_interpretation 主张，主张必须有 direction 和实际依据。无法区分时用 unknown，在主张正文说明分不出哪两种可能。next_step_claim_id 可以为 null；若填入，必须指向有 observe 证据的 action_recommendation。最强反证和改判条件也不能夹带精确日期、保证或虚构概率。
 
-成功后先呈现 answer 指向的主张，后呈现依据与反证。完整 answer 保存在执行 bundle 和路由分支结果中。结构校验只证明字段和引用有效，不能证明文字对题，语义仍需审阅。
+成功后先呈现 answer 指向的主张，后呈现依据与反证。全盘的 answer 只选总主线，其他有依据的领域分别进入 claims，不能把 primary_claim_id 当作只准有一个结论。新规则卡绑定候选和层级；旧草稿仍可用已有卡。完整 answer 保存在执行 bundle 和路由分支结果中。结构校验只证明字段和引用有效，不能证明文字对题，语义仍需审阅。
 
 ## 可选倾向分
 
@@ -84,7 +108,7 @@ primary_claim_id 指向 traditional_interpretation 主张，主张必须有 dire
 
 ## 回答质量审阅
 
-分别检查：是否答了原问题；依据能否区分选项；是否说清改判条件。每项 0 或 1 分，供修改回答使用，不当成准确率。把问题换成另一件事仍能原句照用，或引用的结构与结论无关，就退回重写。明确且有理由的“不可判”同样可以得 3 分。JSON 校验通过不自动获得这三分。
+先按问题预标资料能够支持哪些不同判断。全盘中，事业、财务、关系和阶段各有证据却漏掉任一项，退回补写；资料不足且说明原因不算漏项。再分别检查：是否答了原问题；依据能否区分选项；是否说清改判条件。每项 0 或 1 分，供修改回答使用，不当成准确率。把问题换成另一件事仍能原句照用，或拿掉决定性证据仍不修改受影响的结论，就退回重写。明确且有理由的“不可判”同样可以得 3 分。JSON 校验、标题数量、篇幅和吉凶词数量都不能代替语义审阅。
 
 ---
 
@@ -94,7 +118,7 @@ primary_claim_id 指向 traditional_interpretation 主张，主张必须有 dire
 
 ## 1. 固定问题与范围
 
-先把问题改写成可检查的目标，例如“未来三个月如何安排求职动作”，而不是“我什么时候必定录用”。记录用户要求的流派；未指定时，选一个主框架并声明，不假装覆盖所有传统。
+先保留用户要求的阅读范围：整盘默认全盘，事业或关系默认专题，具体选择默认单事。不把“分析命盘”改写成只看求职。记录用户要求的流派；未指定时，选一个主框架并声明，不假装覆盖所有传统。涉及产出、财务、调候或合化时读取 [reading-rules.md](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-bazi/references/reading-rules.md)。
 
 ## 2. 建立事实层
 
@@ -151,11 +175,43 @@ primary_claim_id 指向 traditional_interpretation 主张，主张必须有 dire
 
 ## 8. 转为行动
 
-把命理解读降级为反思提示，并同时提供不依赖命理的现实依据。求职输出至少覆盖：目标岗位假设、简历/作品证据、技能缺口、渠道与人脉、申请节奏、面试复盘、现实约束。避免承诺录用、薪酬或单一“吉日”。
+给与当前问题有关、可观察和可复盘的引导。全盘可有各领域观察点，末尾选眼下最有区分度的一项；窄问不要扩成求职清单。没有现实资料时，指出需核实的条件，不能自行补造经历。避免承诺录用、薪酬或单一“吉日”。
 
 ## 9. 校准措辞
 
-使用“在该流派/假设下”“可能提示”“若用于反思”等措辞。避免“注定”“一定”“必有灾”“克某人”。为关键结论给出低/中/高置信度和降低置信度的具体原因。
+先给条件下的主判断，再说明具体反证和改判条件。传统解释边界集中说明一次，不在每段重复“若用于反思”。避免“注定”“一定”“必有灾”“克某人”，不用虚构置信度装成测量。没有足够依据就明确哪项不可判，保留其他可交付结论。
+
+---
+
+<!-- source: skills/analyze-bazi/references/reading-rules.md -->
+
+# 八字条件读法
+
+全盘或专题涉及产出、财务、调候或合化时读本页。通用交付方式见 [answer-guide.md](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-bazi/references/answer-guide.md)，规则登记在 [reading-rules.json](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-bazi/knowledge/reading-rules.json)。这些是本项目编写的条件比较程序，沿用子平“月令、透藏、根气、制化”的讨论框架，不是古籍逐字断语，也不是测量模型。来源、十神表和固定关系分别见 [分析工作流](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-bazi/references/analysis-workflow.md)、[十神](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-bazi/references/ten-stems-and-ten-gods.md)、[关系](https://github.com/endview/metaphysics-skill-true-solar/blob/main/skills/analyze-bazi/references/relationships.md)。未新增未经核验的古诀或神煞表。
+
+## food-wealth
+
+食神与正财或偏财在当前层透干或藏支，程序才提供此卡。先指出各自透藏和根气：有产出主题、有报酬主题，只是比较起点。结合月令与印比支持、制泄和竞争关系判断两者能否接续；没有充分条件就不定“食神生财格”。
+
+可交付不同的结论：产出靠什么形成；承接更大工作量需要什么；收入为何不能直接当作可保留回报。三项有依据才分别展开。不把食神等同才华、不把财等同实际存款。若承载受限，同样的产出—资源链可读成负荷增加，这是本规则最有力的竞争读法。没有现实收支资料，只提出验收、成本或回款应核实哪项，不能写用户已经亏损。
+
+## climate-strength
+
+程序仅以亥子丑或巳午未月开启季节讨论；这不等于已经算出寒热或喜忌。先比较全局对寒暖燥湿的调节，再独立评估扶抑所需的支持与制泄。两项同向可说明共同条件；不同向就分别命名目标，不合成一个“永远喜火／喜水”。全局已有调节是对月令直读的主要反证。
+
+此卡不能诊断健康、推出适合职业或按饰物改运；“弱”描述所选传统中的结构条件，不等于能力不足。
+
+## combine-transform
+
+只从原生检查器已登记的五合、六合、完整三合三会中取证。卡绑定具体成员、位置以及原局／所给岁运，未在该层出现的关系不进入它。月令、化神根气、争合冲破等条件由解释者逐项说明，程序不自动裁定合化。未证明条件成立时保留合而未化、牵制等读法。
+
+大运补齐的成员只能支持大运判断，不写成原局已经成局。没有登记的刑破、暗合、拱会与神煞仍是待核材料，不能用这张卡替它们背书。
+
+## 工具使用与兼容
+
+`knowledge` 在原有框架卡外增加当前盘匹配的条件卡；`reading.active_layer` 说明当前解释层，`binding` 说明候选、层级和规则。卡含该盘实际事实的精确路径及值，条件只表示允许进行哪种比较，不输出预设吉凶。
+
+沿用 `claims / basis_refs / knowledge_card_refs / answer`，不新增草稿字段。引用新卡的解释主张须有 `counter_reading`、非空 `conditions` 并覆盖卡要求的事实。主判断若引用新卡，须覆盖所有候选的当前层；不能只用本命回答岁运。旧卡草稿保持原契约。结构校验仍不能发现文字是否偷换概念，需做同盘异问、异盘同问和证据删减的语义审阅。
 
 ---
 
@@ -472,3 +528,50 @@ Unverified shensha, hidden combinations and arching relations do not override th
 The cards contain original concise abstractions, not source transcriptions. Sources support how a tradition describes a symbol, never real-world prediction validity. Each card includes source location, limitations and a counter-reading. Project additions are AGPL-3.0-only. Classical texts are public-domain content; no modern editorial text is copied. Modern iztro pages are cited for short conceptual labels only; their full text is not redistributed or relicensed.
 
 Reviewed 2026-09-06. Review is an engineering/source review, not independent empirical or human expert certification.
+
+The v1.4 reading-rules.json procedures are project-authored conditional comparisons, documented in references/reading-rules.md and bound at runtime to exact candidate/layer facts. They add no newly transcribed ancient verdicts or commercial articles. Reviewed 2026-12-05 for source attribution, conditions and inference limits; no independent expert or empirical certification. The 102 dictionary/framework cards remain separate from these seven procedures.
+
+---
+
+## 条件比较程序
+
+项目编写的读法。前提只开启比较，不等于格局成立或事件发生；无工具时按可见盘面核对，不伪造程序卡实例。
+
+---
+
+### food-wealth
+
+The selected natal/stage layer contains 食神 and 正财 or 偏财, exposed or hidden. Presence selects a question, not a formed pattern.
+
+先分辨食神与财是透干还是藏支、是否有根，再看月令、日主承载及印比支持。条件接得上，才可把专业产出换取报酬列为主读法；财源形成与承担工作量、保留净回报分开判断。食神和财并见不自动成立食神生财格，财多不自动可得财，不能只数十神数量。
+
+- 若输出泄身、财耗与支持不相称，增加订单可能先增加负荷，未必增加可支配回报。
+- 藏而未透、印制食、竞争关系或季节条件可能使产出到报酬的链条不完整；此时先解释缺哪一环。
+- 实际利润、具体收入、创业成败、人格能力或招聘适配。
+- 回答产出靠什么、承接需什么支持；现实成本未知时只给待核问题，不宣称已亏损或已接单。
+
+---
+
+### climate-strength
+
+Natal month branch is 亥、子、丑 or 巳、午、未. This is a seasonal discussion gate, not a calculated climate diagnosis.
+
+寒暖燥湿先从月令和全局透藏讨论，旺衰另看根气、支持、制泄。冬月可提出温暖的调候问题，夏月可提出炎燥的调候问题，但须由全局反证修正；调候需要某五行，不能直接宣布它也是扶抑、格局和所有岁运的共同用神。给长处及其发挥条件，不能把身弱写成能力差。
+
+- 全局已有相应调节或另一目标更受约束时，追加同类元素未必改善扶抑或格局。
+- 月令只是起点；冬月不等于全局一律寒湿，夏月不等于全局一律燥热。
+- 身体病症、确定用神、按颜色方位改运或从季节直接推职业。
+- 分别命名调候判断与扶抑判断，指出它们一致或不同的具体条件；未完成判断就保留两种目标。
+
+---
+
+### combine-transform
+
+A native five/six combination or complete three-harmony/meeting is present using only the selected layer and its backgrounds.
+
+逐项定位组合成员及其所在层，先承认合或完整关系的存在，再检查月令、化神、根气、争合与冲破等所选流派条件。未逐项成立，只能谈联系、牵制或待核化象，不把丙辛合自动写成已化水，也不把三合齐全自动写成全盘改性。岁运补出的关系只属于该层，不回写为原局已有。
+
+- 并见其他竞争或冲破关系时，合而受绊、各保原性仍是竞争读法。
+- 不同流派的合化条件不一致；未声明判据时不能借一个关系名称直接定吉凶。
+- 关系存在即成功或失败、隐秘感情事实、补造刑破暗合与神煞。
+- 明确区分检测事实、传统条件判断与生活含义；同一关系不按多个字段重复计票。

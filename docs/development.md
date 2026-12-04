@@ -36,6 +36,6 @@ node tooling/release-gate.mjs --local
 
 ## 发布
 
-源码版本为 1.3.0，公开版本标签为 v1.3。正常推送只启动 CI。创建 Release 需要手动运行工作流并选择 publish_release，验证通过后才构建并发布；不会重写旧标签和附件。发布命令与产物见[发布说明](../GITHUB_UPLOAD_GUIDE.md)。
+源码版本为 1.4.0 本地候选，已发布版本仍是 v1.3；发布脚本目标为未来 v1.4。正常推送只启动 CI。创建 Release 需要明确发布授权及手动运行工作流并选择 publish_release，验证通过后才构建并发布；不会重写旧标签和附件。发布命令与产物见[发布说明](../GITHUB_UPLOAD_GUIDE.md)。内容盲评仍是独立的待完成项，见[验收记录](v1.4-reading-acceptance.md)。
 
 正式 Skill ZIP 包含必要运行代码、规则、来源锁和许可，不含开发测试。网页版文件是导入读盘资料，不执行计算。源码完整交付包单独收录工程与当前验证记录。
