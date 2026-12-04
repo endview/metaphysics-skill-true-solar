@@ -11,6 +11,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 TAG = 'v1.2'
+TITLE = 'v1.2｜先给结论，支持本地执行与网页读盘'
 SKILLS = ('metaphysics', 'analyze-bazi', 'analyze-ziwei', 'cast-meihua')
 
 
@@ -95,7 +96,7 @@ def publish(output):
             return
         raise SystemExit('An existing draft requires inspection before continuing')
     # Create a draft first so downloads are complete before becoming visible.
-    run('gh', 'release', 'create', TAG, '--target', commit, '--title', TAG,
+    run('gh', 'release', 'create', TAG, '--target', commit, '--title', TITLE,
         '--notes-file', str(output / f'RELEASE-NOTES-{TAG}.md'), '--draft',
         *[str(p) for p in sorted(output.iterdir())])
     result = gh_json('release', 'view', TAG, '--json', 'assets,tagName,isDraft,targetCommitish')

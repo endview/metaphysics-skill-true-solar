@@ -1,12 +1,12 @@
 <img src="docs/assets/mark.svg" width="52" height="52" alt="卦线标记">
 
-# 八字、紫微与梅花
+# 玄学解读 Skills
 
-给 AI 助手的排盘核对与解读 Skill。选一种方法，提供需要的资料，先读主判断，再查具体依据与反证。
+八字、紫微斗数、梅花易数 AI 技能包。可在本地助手中调用工具，也可在 AI 网页中解读已有盘面。围绕具体问题，先给结论，再说明依据、反证和改判条件。
 
 **[开始使用](docs/installation.md)** · [AI 网页读盘](docs/web-usage.md) · [看一个梅花示例](docs/examples.md) · [AI 维护导航](AGENTS.md)
 
-[![Source version](https://img.shields.io/badge/source-v1.2.0-315b58)](package.json)
+[![Release](https://img.shields.io/badge/release-v1.2-315b58)](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.2)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-555)](LICENSE)
 
 ## 选一个方法
@@ -24,7 +24,7 @@
 
 **Gemini、ChatGPT、Claude 等网页聊天：** 使用 [web 目录](web/INSTRUCTIONS.md)的单文件规则，附上已有盘面即可读盘。无执行工具时不假装已经排盘；资料不够只问缺项。上传规则不代表平台原生安装了 Skill。
 
-当前源码为 **v1.2.0**。本地 Skill ZIP 可以[自行构建](docs/development.md)；[已发布的 v1.1 下载](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.1)保留旧版内容。跨宿主说明依据公开目录约定整理，不代表逐产品认证。
+**[下载 v1.2](https://github.com/endview/metaphysics-skill-true-solar/releases/tag/v1.2)**，或直接使用仓库中的网页文件。本地 Skill ZIP 也可[自行构建](docs/development.md)，源码版本为 1.2.0。跨宿主说明依据公开目录约定整理，不代表逐产品认证。
 
 ## 一段回答，应该说清什么
 
