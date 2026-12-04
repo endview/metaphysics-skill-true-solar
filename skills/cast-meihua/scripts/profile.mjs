@@ -117,7 +117,7 @@ export function meihuaFacts() {
 }
 export async function createProfile(root=new URL('../',import.meta.url)) {
   const source=await verifyPackageSources(root,'scripts/cast_meihua.mjs','e347d800ef542ec467675be7355773bec86af435');
-  return {method_id:'meihua',rule_profile:RULE_PROFILE,root:fileURLToPath(root),entrypoint:'scripts/native-bridge.mjs',
+  return {method_id:'meihua',require_answer:true,rule_profile:RULE_PROFILE,root:fileURLToPath(root),entrypoint:'scripts/native-bridge.mjs',
     source_files:source.files,source_digest:source.digest,native_schema:'cast-meihua/result-v2',child_schema:'metaphysics.standard-child.v1',
     production_ready:false,timeout_ms:5000,max_output_bytes:1048576,
     preflight:(input,c)=>{try{prepare(input,c);return [];}catch(e){return [e.code||e.message];}},prepareInput:prepare,

@@ -116,7 +116,7 @@ export class RouterV5 {
           }
           results.push({schema_version:'metaphysics.adapter-result.v4',...Object.fromEntries(Object.entries(child).filter(([k])=>k!=='schema_version')),
             binding:clone(b.binding),execution_ref:b.execution_ref,validation:clone(b.validation),
-            claim_provenance:clone(b.claim_provenance),receipt_ref:returned.receipt.receipt_id,fact_block:b.fact_block});
+            claim_provenance:clone(b.claim_provenance),...(b.answer?{answer:clone(b.answer)}:{}),receipt_ref:returned.receipt.receipt_id,fact_block:b.fact_block});
         } catch(e) {this.#failures.set(task.task_id,e.code||'BRANCH_FAILED');pending.push({method:task.method,status:e.code==='INPUT_PREFLIGHT_FAILED'?'insufficient_input':'error',reason:e.code||'BRANCH_FAILED',details:e.details??{}});}
       }
       const isolation=this.#host.capabilities().branch_isolation==='verified' &&

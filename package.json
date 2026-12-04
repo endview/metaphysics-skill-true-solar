@@ -1,6 +1,6 @@
 {
   "name": "metaphysics-reliability-suite",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Four self-contained Skills with native execution, two-stage interpretation, provenance and local verification",
@@ -17,7 +17,10 @@
     "check:source": "node tooling/verify-complete-baseline.mjs",
     "build": "python tooling/build-skills.py",
     "test:behavior": "node tooling/behavior-matrix.mjs",
-    "verify": "node tooling/verify-local.mjs"
+    "verify": "node tooling/verify-local.mjs",
+    "build:web": "node tooling/build-web.mjs",
+    "check:web": "node tooling/build-web.mjs --check",
+    "check:docs": "node tooling/check-docs.mjs"
   },
   "license": "AGPL-3.0-only"
 }

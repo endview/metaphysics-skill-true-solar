@@ -1,5 +1,7 @@
 # 使用说明
 
+首次使用先看[本地安装](installation.md)或[网页读盘](web-usage.md)。以下协议仅用于实际能运行程序的宿主。
+
 ## 单方法
 
 复制或导入对应 skill.zip 后，让宿主读取 SKILL.md。运行 `node scripts/run-verified.mjs` 并保持进程存活。按 JSON-lines 依次发送 subject、event、open、compute、facts_draft、knowledge、finalize、deliver。所有 case/task/对象/命题标识使用工具返回值。
@@ -15,6 +17,12 @@
 原生计算可以都成功，但默认本地主机不能证明模型独立。此时会完整展示各单项结果，组合状态保持 blocked_isolation，不强行统一。具备独立模型上下文的宿主需实现并验证真实分派/回执/隔离适配器，再做形式比较。
 
 ## 来源与更正
+
+v1.2 的正式解释草稿增加 answer，见[回答要求](answer-guide.md)。answer 指向一个已校验的主要解释主张，附最强反证、改判条件，以及可选的有现实证据的行动主张。结构性事实审阅不需要 answer。main claim 的正文就是用户先读的主判断；不要另造一段未引用的总结。
+
+紫微解读的 method_inputs 另含 interpretation.domain，取 career、relationships、migration、resources 或 general。领域在执行前固定，knowledge 和 finalize 不能换领域；general 只用于用户实际要求的整体阶段阅读。
+
+compute 后可用 reading_packet 导出问题、范围与缩减盘面，不重新计算。导出不含对象标签和原始出生记录，问题本身仍需检查个人信息。对无工具网页的后续解读不宣称本轮核验，见网页读盘说明。
 
 已确认真太阳时无需重复确认，但仍保留 user_declared；外部资料自报 tool_verified 不被包装器当成独立核验。紫微缺出生日期不能只凭八字反推；缺资料时该分支仍未完成。
 

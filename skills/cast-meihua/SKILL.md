@@ -6,6 +6,8 @@ description: 通过冻结个案和受控执行，按保留的 lunar-time-v2 或 
 
 只处理用户明确选择的梅花单方法，组合交给 `$metaphysics`。把卦象作为有限象征解释，不作为隐藏事实探测或概率模型。
 
+先按[当前能力](references/web-reading.md)选择工具执行或已有盘面读盘。没有执行工具时不把数字当作已运行的起卦结果；卦象已齐则直接解读，按[回答要求](references/answer-guide.md)先给主判断，追问复用同一卦。
+
 先读[可靠执行协议](references/runtime-protocol.md)与[起卦协议](references/protocol.md)。正式新请求使用 `scripts/run-verified.mjs`，不要直接运行原生 CLI 绕过冻结和执行记录。
 
 ## 冻结
@@ -25,6 +27,8 @@ description: 通过冻结个案和受控执行，按保留的 lunar-time-v2 或 
 解读前读[解释规则](references/interpretation.md)及[输出契约](references/output-contract.md)，按问题→本卦→体用→动爻→变卦→互卦→错综顺序。使用匹配的本卦主题与经卦卡，最多两个与具体问题直接相关的读法，并写出反证。后面的派生卦不得推翻前面的不利信息来迎合结果。
 
 `calculation_review` 只核事实，`symbolic_event` 需模型草稿加知识卡后 finalize。`stage-within-horizon-v1` 只输出由动爻对应的阶段；`moving-line-count-v1` 固定单位、锚点、最大数量和窗口，超界不扩大期限。观察期的具体日期不授权编造精确应期。
+
+symbolic_event 的 draft 增加 answer，引用本问题的主要解释、最强反证和改判条件。保留上述解释顺序，多义时选主读法而不堆叠“都可能”。可按用户需要给倾向分，但不能把体用生克换算为概率。
 
 同一对象同一事件不因改词、改期限、换数字、换算法、不满意或“再确认”重起。新周期需期满并保留复盘；输入错误需有更正依据并保留失效记录。现实反馈单独存储，不能说旧卦早已预测新消息。
 

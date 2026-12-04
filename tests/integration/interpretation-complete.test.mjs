@@ -1,9 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {createProfile as bazi} from '../../skills/analyze-bazi/scripts/profile.mjs';import {createProfile as meihua} from '../../skills/cast-meihua/scripts/profile.mjs';import {createProfile as ziwei} from '../../skills/analyze-ziwei/scripts/profile.mjs';
 import {ReviewSession} from '../../runtime-src/session-host.mjs';import {reviewInput} from '../fixtures/synthetic/native-inputs.mjs';import {ziweiReview} from '../fixtures/synthetic/ziwei-input.mjs';
+import {answerFor} from '../fixtures/synthetic/answer.mjs';
 const profiles={bazi,meihua,ziwei};
 async function sample(method){
  const s=new ReviewSession(await profiles[method]());const input=method==='ziwei'?ziweiReview():reviewInput(method);input.analysis_scope=method==='meihua'?'symbolic_event':'traditional_structure';
+ if(method==='ziwei')input.method_inputs.interpretation={domain:'career'};
  const sub=s.store.registerSubject('Synthetic'),event=s.store.registerEvent(sub,'Synthetic',{reason:'Independent synthetic event'});
  const c=s.open({...input,subject_ref:sub,event_ref:event,proposition_id:'synthetic-proposition'}),task_id=c.tasks[0].task_id;
  await s.handle({op:'compute',case_id:c.case_id,task_id});
@@ -12,12 +14,13 @@ async function sample(method){
  const claim={claim_id:'synthetic-interpretation',nature:'traditional_interpretation',binding:d.binding,
    text:'Under the stated tradition, consider the structural theme conditionally; actual circumstances or other structures may support a different reading.',
    basis_refs:card.fact_requirements,knowledge_card_refs:[card.card_id+'@'+card.version],direction:'mixed'};
- d.claims.push(claim);return {s,c,task_id,d,knowledge};
+ d.claims.push(claim);d.answer=answerFor(claim.claim_id);return {s,c,task_id,d,knowledge};
 }
 for(const method of Object.keys(profiles)){
  test(`${method}: two-stage interpretation and citations finalize without recomputing`,async()=>{
   const x=await sample(method),b=await x.s.handle({op:'finalize',case_id:x.c.case_id,task_id:x.task_id,draft:x.d});
   assert.equal(b.child_result.status,'ok');assert.equal(b.child_result.findings.length,1);assert.equal(x.s.store.records(x.c.case_id).length,1);
+  assert.equal(b.answer.primary_claim_id,'synthetic-interpretation');
  });
  test(`${method}: nonexistent uploaded card never becomes trusted`,async()=>{
   const x=await sample(method);x.d.claims.at(-1).knowledge_card_refs=['forged-card@1.0.0'];

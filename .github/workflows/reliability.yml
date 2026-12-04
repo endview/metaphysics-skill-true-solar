@@ -4,6 +4,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Publish v1.2 after validation (normal pushes only validate)'
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 env:
@@ -35,14 +41,14 @@ jobs:
           path: reports/
           retention-days: 7
   publish:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_release && github.ref == 'refs/heads/main'
     needs: deterministic
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write
     concurrency:
-      group: publish-v1.1
+      group: publish-v1.2
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -56,11 +62,11 @@ jobs:
           python-version: '3.13.5'
       - run: python -m pip install -r requirements-dev.txt
       - run: node tooling/verify-local.mjs
-      - name: Build and publish v1.1; update v1.0 introduction
+      - name: Build and publish v1.2
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: python tooling/publish-release.py --publish --output "${{ runner.temp }}/release-v1.1"
+        run: python tooling/publish-release.py --publish --output "${{ runner.temp }}/release-v1.2"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

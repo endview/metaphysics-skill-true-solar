@@ -7,6 +7,10 @@ function expand(card,values){return JSON.parse(JSON.stringify(card).replace(/\{(
 function walk(value,fn){if(value&&typeof value==='object'){fn(value);for(const child of Object.values(value))walk(child,fn);}}
 export async function selectKnowledge(profile,payload,c,{domain=null,max_cards=24}={}) {
   need(Number.isInteger(max_cards)&&max_cards>0&&max_cards<=128,'KNOWLEDGE_LIMIT');
+  const frozen=(c.tasks?.find(t=>t.method===profile.method_id)?.method_inputs??c.method_inputs)?.interpretation?.domain;
+  if(profile.method_id==='ziwei'&&frozen) {
+    need(domain===null||domain===frozen,'KNOWLEDGE_DOMAIN_FROZEN');domain=frozen;
+  }
   const data=parseStrictJson(await fs.readFile(path.join(profile.root,'knowledge/cards.json'),'utf8'),{maxBytes:1048576});
   need(data.schema==='metaphysics.knowledge-cards.v1','KNOWLEDGE_SCHEMA');const selected=[];
   for(const original of data.cards) {
@@ -21,16 +25,23 @@ export async function selectKnowledge(profile,payload,c,{domain=null,max_cards=2
       const layer={annual_cycle:'yearly',multi_year_stage:'decadal'}[c.analysis_scope]||'origin';
       payload.candidates.groups.forEach((g,group)=>{
         const selector=original.selector;
+        const relevant=relatedPalaces(g.facts,domain,layer);
         if(selector.kind==='star') g.facts.origin.palaces.forEach((p,palace)=>{
+          if(relevant&&!relevant.has(p.index))return;
           let present=false;walk(p.stars,x=>{if(x.name===selector.name)present=true;});
           if(present){const card=expand(original,{group,palace,layer});card.card_id+=`.g${group}.p${palace}`;
             card.prerequisites.push({op:'equals',pointer:`/candidates/groups/${group}/chart_hash`,value:g.chart_hash});
             candidates.push(card);}
         });
-        else if(selector.kind==='domain'&&(!domain||selector.domain===domain)) {
+        else if(selector.kind==='domain'&&(!domain||domain==='general'||selector.domain===domain)) {
           const card=expand(original,{group,layer});card.card_id+=`.g${group}.${layer}`;candidates.push(card);
         } else if(selector.kind==='transformation') {
           let present=false;walk(g.facts[layer],x=>{if(x.label===selector.name||x.name===selector.name)present=true;});
+          if(present&&relevant) {
+            // A transformation is relevant when its star is in the selected field.
+            const stars=new Set();walk(g.facts[layer],x=>{if(x.type?.label===selector.name&&x.star?.name)stars.add(x.star.name);});
+            present=g.facts.origin.palaces.some(p=>{let found=false;if(relevant.has(p.index))walk(p.stars,x=>{if(stars.has(x.name)||x.transformation?.label===selector.name)found=true;});return found;});
+          }
           if(present){const card=expand(original,{group,layer});card.card_id+=`.g${group}.${layer}`;candidates.push(card);}
         }
       });
@@ -38,6 +49,22 @@ export async function selectKnowledge(profile,payload,c,{domain=null,max_cards=2
     for(const card of candidates)if(matches(card,payload))selected.push(card);
   }
   // Never silently trim away candidate groups; the caller chooses narrower fact references instead.
-  return {cards:selected,scope:c.analysis_scope,card_count:selected.length,read_count:1,
+  return {cards:selected,scope:c.analysis_scope,domain,card_count:selected.length,read_count:1,
     suggested_context_limit:max_cards,requires_pagination:selected.length>max_cards,review_scope:'source_and_contract_only'};
+}
+
+function relatedPalaces(facts,domain,layer) {
+  if(!domain||domain==='general')return null;
+  const target={career:'career',relationships:'spouse',migration:'surface',resources:'wealth'}[domain];
+  need(target,'KNOWLEDGE_DOMAIN');
+  const selected=new Set();
+  // Include the target's three directions/four correct positions at each active layer.
+  for(const scope of new Set(['origin',layer])) {
+    const mapping=scope==='origin'?facts.origin.palaces:facts[scope].palace_names;
+    const index=mapping.find(p=>p.id===target)?.index;need(Number.isInteger(index),'KNOWLEDGE_PALACE');
+    for(const delta of [0,4,6,8])selected.add((index+delta)%12);
+  }
+  const extras={career:['soul','surface','wealth'],relationships:['soul','spirit','friends'],migration:['soul','career','friends'],resources:['soul','career']}[domain];
+  for(const p of facts.origin.palaces)if(extras.includes(p.id)||p.is_body_palace)selected.add(p.index);
+  return selected;
 }

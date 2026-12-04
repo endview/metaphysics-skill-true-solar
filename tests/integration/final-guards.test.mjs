@@ -3,6 +3,7 @@ import {createProfile as bazi} from '../../skills/analyze-bazi/scripts/profile.m
 import {ReviewSession} from '../../runtime-src/session-host.mjs';import {reviewInput} from '../fixtures/synthetic/native-inputs.mjs';
 import {ziweiReview} from '../fixtures/synthetic/ziwei-input.mjs';import {RouterV5} from '../../runtime-src/route-v5.mjs';import {LocalRouteHost} from '../../runtime-src/local-route-host.mjs';
 import {SolarAdapterRegistry} from '../../runtime-src/time-adapter.mjs';
+import {answerFor} from '../fixtures/synthetic/answer.mjs';
 async function computed(method){const profile=await ({bazi,meihua}[method])(),s=new ReviewSession(profile),input=reviewInput(method),sub=s.store.registerSubject('Synthetic');const event=s.store.registerEvent(sub,'Synthetic',{reason:'Independent test'});const c=s.open({...input,subject_ref:sub,event_ref:event,proposition_id:'test'}),t=c.tasks[0],result=await s.handle({op:'compute',case_id:c.case_id,task_id:t.task_id});return {profile,s,c,t,payload:result.native_payload,prepared:profile.prepareInput(t.method_inputs,c)};}
 for(const [label,mutate] of [
  ['valid but incorrect ten-god',p=>{Object.values(p.checks_by_chart)[0].pillars[0].heavenlyStem.tenGod='\u6bd4\u80a9';}],
@@ -19,13 +20,16 @@ for(const [label,mutate] of [
 const roots=Object.fromEntries([['bazi','analyze-bazi'],['ziwei','analyze-ziwei'],['meihua','cast-meihua']].map(([m,s])=>[m,fileURLToPath(new URL('../../skills/'+s+'/',import.meta.url))]));
 for(const method of ['bazi','ziwei','meihua'])test('Router completes model-draft continuation without recomputing '+method,async()=>{
  const input=method==='ziwei'?ziweiReview():reviewInput(method);input.analysis_scope=method==='meihua'?'symbolic_event':'traditional_structure';
+ if(method==='ziwei')input.method_inputs.interpretation={domain:'career'};
  const router=new RouterV5(new LocalRouteHost(roots)),request={request_id:'synthetic',subject_ref:'s',event_ref:'e',proposition_id:'p',question:'Traditional structural reflection',criteria:'Conditional interpretation only',methods:[method],inputs:{[method]:input}};
  const first=await router.run(request);assert.equal(first.completed_methods.length,0);assert.equal(first.uncompleted[0].stage,'interpretation_required');
  const {context}=router.branchContext(first.route_id,method),draft=context.facts,card=context.knowledge.cards[0];
  draft.claims.push({claim_id:'traditional',nature:'traditional_interpretation',binding:draft.binding,text:'Under this tradition this is a conditional reflective theme, not a known outcome.',direction:'mixed',basis_refs:card.fact_requirements,knowledge_card_refs:[card.card_id+'@'+card.version],conditions:['An alternative candidate can differ'],counter_reading:'Actual circumstances may contradict this symbolic reading.'});
+ draft.answer=answerFor('traditional');
  const final=await router.finalizeBranch(first.route_id,method,draft);assert.equal(final.overall_status,'ok',JSON.stringify(final.uncompleted));assert.equal(final.completed_methods[0],method);
  const resumed=router.branchContext(first.route_id,method);assert.equal(resumed.context.execution_record.run_id,context.execution_record.run_id);assert.equal((await router.run(request)).reused,true);
  assert.ok(final.results[0].claims.at(-1).conditions.includes('An alternative candidate can differ'));
+ assert.equal(final.results[0].answer.primary_claim_id,'traditional');
 });
 test('No converter installed means unresolved, not a fabricated correction',async()=>{const r=new SolarAdapterRegistry();const out=await r.convert({provider_id:'not-installed'});assert.equal(out.resolution_status,'unresolved');assert.equal(r.verify(out),false);});
 const request=()=>({provider_id:'synthetic',authorized:true,civil_datetime:'2024-06-01T12:00:00+08:00',timezone:'Asia/Taipei',longitude:121,longitude_source:'synthetic'});

@@ -7,7 +7,12 @@ import {preflightZiwei} from './engine/run.mjs';
 import {sha256Canonical} from './engine/canonical-json.mjs';
 export const RULE_PROFILE='ziwei-verified-v1';
 export function prepareZiwei(input,c) {
-  exactKeys(input,['native_input']);
+  exactKeys(input,['native_input','interpretation']);
+  if(c.analysis_scope!=='structural_review') {
+    need(plain(input.interpretation),'INTERPRETATION_DOMAIN_REQUIRED');
+    exactKeys(input.interpretation,['domain']);
+    need(['career','relationships','migration','resources','general'].includes(input.interpretation.domain),'INTERPRETATION_DOMAIN_REQUIRED');
+  }
   need(['structural_review','traditional_structure','annual_cycle','multi_year_stage'].includes(c.analysis_scope),'UNSUPPORTED_ZIWEI_LAYER');
   const pre=preflightZiwei(input.native_input);
   need(pre.ready,'INSUFFICIENT_TRUE_SOLAR_INPUT');
@@ -67,7 +72,7 @@ export function ziweiFacts(p) {
 export async function createProfile() {
   const root=new URL('../',import.meta.url);
   const source=await verifyPackageSources(root,'scripts/ziwei-cli.mjs','d2bae5f0d5075f466ffa602360fca8d4c5116bfd',{defer_source_check:true});
-  return {method_id:'ziwei',rule_profile:RULE_PROFILE,root:fileURLToPath(root),entrypoint:'scripts/native-bridge.mjs',
+  return {method_id:'ziwei',require_answer:true,rule_profile:RULE_PROFILE,root:fileURLToPath(root),entrypoint:'scripts/native-bridge.mjs',
     source_files:source.files,source_digest:source.digest,native_schema:'ziwei.facts.v2',child_schema:'metaphysics.standard-child.v1',
     timeout_ms:20000,max_output_bytes:8388608,production_ready:false,
     preflight(input,c){try{prepareZiwei(input,c);return [];}catch(e){return [e.code||e.message];}},prepareInput:prepareZiwei,

@@ -5,6 +5,7 @@ const modules={metaphysics:[...shared,'route-v5','local-route-host'],...Object.f
 for(const [skill,names] of Object.entries(modules)){
  const dir=path.join(root,'skills',skill),dest=path.join(dir,'scripts/_runtime');await fs.mkdir(dest,{recursive:true});
  const sources=names.map(n=>['runtime-src/'+n+'.mjs','scripts/_runtime/'+n+'.mjs']);
+ sources.push(['docs/answer-guide.md','references/answer-guide.md'],['docs/web-reading.md','references/web-reading.md']);
  for(const name of await fs.readdir(path.join(root,'runtime-src/schema')))sources.push(['runtime-src/schema/'+name,'assets/schema/'+name]);
  for(const [from,to] of sources){const bytes=await fs.readFile(path.join(root,from)),target=path.join(dir,to);await fs.mkdir(path.dirname(target),{recursive:true});if(check){if(!bytes.equals(await fs.readFile(target)))throw new Error('Generated runtime/schema drift: '+skill+'/'+to);}else await fs.writeFile(target,bytes);}
  const files={};async function walk(rel){const st=await fs.lstat(path.join(dir,rel));if(st.isSymbolicLink())throw new Error('Symlink: '+rel);if(st.isDirectory()){for(const name of (await fs.readdir(path.join(dir,rel))).sort())await walk(path.posix.join(rel,name));}else if(rel!=='scripts/source-lock.json')files[rel]=sha256(await fs.readFile(path.join(dir,rel)));}

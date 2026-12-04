@@ -116,7 +116,7 @@ export function baziFacts(payload) {
 }
 export async function createProfile(root=new URL('../',import.meta.url)) {
   const source=await verifyPackageSources(root,'scripts/inspect_bazi.mjs','74199ecc8b217335f7a5bf879e2521b514e2290a');
-  return {method_id:'bazi',rule_profile:RULE_PROFILE,root:fileURLToPath(root),entrypoint:'scripts/native-bridge.mjs',
+  return {method_id:'bazi',require_answer:true,rule_profile:RULE_PROFILE,root:fileURLToPath(root),entrypoint:'scripts/native-bridge.mjs',
     source_files:source.files,source_digest:source.digest,native_schema:'bazi.provided-review.v1 (contains unchanged schemaVersion:1.0.0)',
     child_schema:'metaphysics.standard-child.v1',production_ready:false,timeout_ms:5000,max_output_bytes:8388608,
     preflight:(input,c)=>{try{prepare(input,c);return [];}catch(e){return [e.code||e.message];}},prepareInput:prepare,

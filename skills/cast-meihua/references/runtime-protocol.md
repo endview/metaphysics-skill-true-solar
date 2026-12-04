@@ -16,7 +16,7 @@
 4. `compute`：发送 `case_id`、`task_id`。保存执行引用与原生载荷；成功结果复用。技术重试需 `retry_reason`，仍用原冻结输入。
 5. `facts_draft` 和 `knowledge`：取得固定事实草稿及本分支匹配知识卡。事实块不得手工改名、改数字、改时辰。知识卡不全就缩小解释，不凭记忆补成“库内依据”。
 6. 模型在草稿 `claims` 添加 `traditional_interpretation` 主张：唯一 `claim_id`、原样 `binding`、条件式 `text`、`direction`、指向本载荷的 JSON Pointer `basis_refs`、实际返回的 `knowledge_card_refs`。同时写出 `conditions` 和 `counter_reading`；引用卡中反证和不可推断边界。
-7. `finalize`：发送 case、task、draft。校验失败只改草稿，不调用新计算。成功返回唯一 `child_result.method_payload`、执行引用、固定事实块和校验记录。
+7. 解释草稿增加 `answer`，引用主判断 claim_id，写具体反证、改判条件和可选的行动 claim_id。字段见 answer-guide.md；不另放免校验的结论。随后 `finalize`：发送 case、task、draft。校验失败只改草稿，不调用新计算。成功返回唯一 `child_result.method_payload`、执行引用、固定事实块和校验记录。
 8. `deliver` 标记交付；`interpretation_history` 读取解释修订史。`observe` 单独保存现实信息及来源，不改原预测。
 
 `review` 是仅审阅计算事实的便捷入口：需明确 `new_event:true` 和区别理由，重复同一 `request_id` 复用结果。它不自动生成传统解释，不允许以事实审阅冒充用户要求的完整咨询。路由分派用 `dispatch`，保持外部 case/task/subject/proposition 标识不变。
@@ -44,3 +44,6 @@
 本包可读取资源并运行 Node 计算器；不自动安装依赖，不联网、不索取密钥。默认本地观察级别是 `local_runner_observed`，不是自证的 `host_observed`。当前没有已认证的外部真太阳时转换器。用户声明不能因执行成功升级成独立核盘。VM 和摘要不是安全沙箱或执行真实性证明。
 
 完整命令、合成用例、测试和模型验收资产位于开发工程；不放进正式 Skill 包。
+## 网页续读
+
+compute 后可调用 reading_packet 导出缩减盘面；这不重新计算或冻结事件。无工具的导入方按 web-reading.md 解读，不宣称本轮排盘、工具校验或独立验证。

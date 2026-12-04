@@ -58,9 +58,13 @@ test('source mutation invalidates the registered digest',async()=>{
     await rejects(s.runner.compute(s.c.case_id,s.t.task_id),'SOURCE_DIGEST_MISMATCH');assert.equal(s.store.records(s.c.case_id).length,0);
   }finally{await fs.rm(temp,{recursive:true,force:true});}
 });
-test('source symlinks are rejected',async()=>{
+test('source symlinks are rejected',async t=>{
   const temp=await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(),'synthetic-link-')));
-  try{await fs.symlink(path.join(root,'echo-native.mjs'),path.join(temp,'echo-native.mjs'));await rejects(sourceSnapshot(temp,['echo-native.mjs']),'SYMLINK_SOURCE');}
+  try{
+    try{await fs.symlink(path.join(root,'echo-native.mjs'),path.join(temp,'echo-native.mjs'));}
+    catch(e){if(process.platform==='win32'&&e.code==='EPERM'){t.skip('Windows host does not permit creating file symlinks');return;}throw e;}
+    await rejects(sourceSnapshot(temp,['echo-native.mjs']),'SYMLINK_SOURCE');
+  }
   finally{await fs.rm(temp,{recursive:true,force:true});}
 });
 test('same frozen event cannot execute under a new case ID',async()=>{

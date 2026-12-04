@@ -8,9 +8,13 @@ description: 以统一真太阳时、版本化且可追溯的协议排出或校�
 
 把紫微作为传统文化解释。先读取[可靠执行协议](references/runtime-protocol.md)及[输入契约](references/input-contract.md)。多方法由 `$metaphysics` 编排，勿启动嵌套路由。
 
+先按[当前能力](references/web-reading.md)选择工具执行或已有盘面读盘。没有执行工具时不要求网页运行脚本；仅解读足够且来源明确的盘面，不伪造排盘或 finalize 记录。答复遵守[先回答再给依据](references/answer-guide.md)。
+
 ## 执行
 
 使用 `scripts/run-verified.mjs`。`method_inputs.native_input` 保持原 `ziwei.input.v2` 契约；原始民用资料、出生与目标的已解析真太阳时、候选、profile 和定位目标不得静默替换。已由用户确认的太阳时记为 `user_declared`，当前包装器不接纳上传 JSON 自报的独立工具核验。没有解析结果时返回资料不足，不回退民用时，也不从四柱猜出紫微宫位。
+
+正式解读另在 method_inputs.interpretation.domain 固定 career、relationships、migration、resources 或 general；general 只用于用户要求阶段主轴或全局。工具按领域筛选目标宫、相关三方四正和命身背景的知识卡，起草与 finalize 共用该范围，不能看完结果后换领域。事实审阅不要求此字段。
 
 轻量 profile 和 manifest → 来源与输入预检 → 最多 64 个组合候选 → 校验引擎分块及整体摘要 → 调用保留的 iztro 2.5.8 → 原生事实盘验证。预检不足不实例化重型引擎；进程级超时覆盖整个原生计算。VM 仅隔离配置，不是安全沙箱。完整性失败时停止，不手工安星。
 
@@ -21,5 +25,7 @@ description: 以统一真太阳时、版本化且可追溯的协议排出或校�
 读[profile](references/profiles.md)、[事实结构](references/facts-schema.md)、[候选敏感性](references/candidate-sensitivity.md)、[领域映射](references/domain-map.md)及[解释工作流](references/interpretation-workflow.md)。仅选择当前星曜、候选和领域匹配的知识卡，不能因某颗星就断定现实事件。
 
 先本命结构再大限、流年；保留各候选和星曜事实。以宫位组合、四化及所选传统规则给条件式说明，写明反证、不确定性和现实条件。解释草稿引用本分支事实与卡片，经 finalize 后交付。[输出契约](references/output-contract.md)中的原生格式和标准子结果保持不变；新执行证据以外层 bundle 附着。
+
+首段回答用户真正问的选项，不把十二宫逐项介绍当作结论。工具草稿增加 answer，引用主要解释主张、最强反证和改判条件；候选反转就明确不可判。倾向分仅为可选的传统解释分档，不是现实胜率。
 
 不要从星曜推断他人思想、健康诊断、出轨、灾害或必定录用；有现实反馈时单独更新观察记录，不重写旧星盘和旧解释。没有全部候选的一致依据，不宣称稳健结论。

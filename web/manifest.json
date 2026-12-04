@@ -1,0 +1,51 @@
+{
+  "version": "1.2.0",
+  "kind": "text_reading_guides",
+  "sources": {
+    "docs/web-reading.md": "faa250777446a30fc8a65f4294e85964a16fc5f22d873b91b85c94734f2e3180",
+    "docs/answer-guide.md": "5a4f680453b9fad985a1ae29e2778cb8c820a02f53b078570e08afd53919320b",
+    "skills/analyze-bazi/references/analysis-workflow.md": "af760ec143ae98135b118807573a5bcf213b3012070746d08cb410317f6b6ada",
+    "skills/analyze-bazi/references/ten-stems-and-ten-gods.md": "a8983bd54c7e9ca4b7b2e93bee4a8b80e401d12d445478550f09ad766a0c8a8c",
+    "skills/analyze-bazi/references/branch-hidden-stems.md": "050176233568f9148db9af7002e00d7cc70efa24de2894b619940971136f2879",
+    "skills/analyze-bazi/references/relationships.md": "7dd8820b7ed803b2ed7aa21b1ba6b518ff2bb1f4e69dfdbc5158cdb6c7ced1bc",
+    "skills/analyze-bazi/references/charting-boundaries.md": "be2c2a35d102cef0b7bfcf02ee8f9820ed7d1b1a7abd9fbb5c4b380fc14d75a7",
+    "skills/analyze-bazi/references/compatibility.md": "86156d6e78127fa45d024750eff58e4b5851130636eb0a810e650f0d9abc7267",
+    "skills/analyze-bazi/knowledge/cards.json": "87017f6d7eb57fb819004f83d1b5b67a774979c094285a474053f7acad6b9b1c",
+    "skills/analyze-bazi/knowledge/SOURCES.md": "11c9fc17b0a5d41c42d63fb0c45161e055959a522d71b4b6b59f0df26beb69a9",
+    "skills/analyze-ziwei/references/domain-map.md": "2990c8e3d4e5c52b47e47931a01de4c94ead6aebd34156727490e6a3d1932e23",
+    "skills/analyze-ziwei/references/profiles.md": "a0069c7a0ff7abfd793ea9974097f1c94afdf5b48e176301f68c4a597482f593",
+    "skills/analyze-ziwei/references/interpretation-workflow.md": "51123307060299effee483ef5794346b87c888c7bf3411ff7019f43e0f5b9783",
+    "skills/analyze-ziwei/references/candidate-sensitivity.md": "7260802dc0a405ef48ef5e0c8e948157867c8da45f08ba5155867024383341f0",
+    "skills/analyze-ziwei/references/facts-schema.md": "674b353667dacf4d63767adc58a51bcdc0cd97d5e800b9c9ebdc204b83401ea0",
+    "skills/analyze-ziwei/knowledge/cards.json": "f5c696f706b0c43b3cdf3be42e24267adb088830184fcd683a32b271ba7b5dad",
+    "skills/analyze-ziwei/knowledge/SOURCES.md": "11c9fc17b0a5d41c42d63fb0c45161e055959a522d71b4b6b59f0df26beb69a9",
+    "skills/cast-meihua/references/interpretation.md": "892ed4cc3df6f156fcd81f83b1f712fa435b50da76826bbdf3c478141d8b9b4d",
+    "skills/cast-meihua/references/protocol.md": "fe97b172316630d2052eecea644ea1be4f506733783af7f92bb59bd64dba7ed4",
+    "skills/cast-meihua/knowledge/cards.json": "51f52b75700b8092f9bd57d7b2a4800427376c696b5b950baa4d038c6ebc22d6",
+    "skills/cast-meihua/knowledge/SOURCES.md": "11c9fc17b0a5d41c42d63fb0c45161e055959a522d71b4b6b59f0df26beb69a9",
+    "skills/metaphysics/references/capability-registry.md": "d87bfd4554f825c4d2d700f730f3461c9513c8348be18ccea020086d02ccf6c5",
+    "skills/metaphysics/references/method-registry.md": "08e7e842bd6da2b5f9f167271c0ceebd32d7bf9ed9cfa060afd54c2ded77d50d"
+  },
+  "files": {
+    "analyze-bazi.md": {
+      "sha256": "e1a37afa06b03cb9803e67ca66cc6c14a11d837fe43c9b82ccdba6b56462403e",
+      "bytes": 27480
+    },
+    "analyze-ziwei.md": {
+      "sha256": "7aed41c7fe14a17c982faa107885abe7896ba5af9191757948241b77da50e7dc",
+      "bytes": 44657
+    },
+    "cast-meihua.md": {
+      "sha256": "89cd52d5cf1087776b407eef16d998fa2eddc3726664e4e53f75ece3cb3d606a",
+      "bytes": 41312
+    },
+    "metaphysics.md": {
+      "sha256": "38b951c8101a32020efd56341eafd6dd83cd4cf3f9001aaf07957b42226b4194",
+      "bytes": 8872
+    },
+    "INSTRUCTIONS.md": {
+      "sha256": "8d9ebd4167ecca2089fa01055cbbdb8cb4ad611118886a0036797d158cc6e0af",
+      "bytes": 836
+    }
+  }
+}

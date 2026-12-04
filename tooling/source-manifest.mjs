@@ -7,6 +7,6 @@ export async function sourceManifest(root){
     if(stat.isDirectory()){for(const name of (await fs.readdir(abs)).sort())await walk(path.join(relative,name));}
     else files[relative.replaceAll(path.sep,'/')]=sha256(await fs.readFile(abs));
   }
-  for(const rel of ['runtime-src','tests','tooling','skills','upstream','upstream-snapshot','docs','.github','package.json','.node-version','LICENSE','NOTICE.md','README.md','CHANGELOG.md','GITHUB_UPLOAD_GUIDE.md','requirements-dev.txt','.gitignore','.gitattributes'])await walk(rel);
+  for(const rel of ['runtime-src','tests','tooling','skills','upstream','upstream-snapshot','docs','web','AGENTS.md','.github','package.json','.node-version','LICENSE','NOTICE.md','README.md','CHANGELOG.md','GITHUB_UPLOAD_GUIDE.md','requirements-dev.txt','.gitignore','.gitattributes'])await walk(rel);
   return {files,digest:digest(files)};
 }

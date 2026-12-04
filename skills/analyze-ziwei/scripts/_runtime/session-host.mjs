@@ -79,6 +79,10 @@ export class ReviewSession {
       case 'open':return this.open(request.input);
       case 'compute':return this.#runner.compute(request.case_id,request.task_id,{retry_reason:request.retry_reason??null});
       case 'facts_draft':return this.factDraft(request.case_id,request.task_id);
+      case 'reading_packet': {
+        const {c,t}=this.#store.task(request.case_id,request.task_id),result=this.#store.result(request.case_id,request.task_id);need(result,'NOT_EXECUTED');
+        return readingPacket(c,t,result.native_payload,this.#profile);
+      }
       case 'knowledge': {
         const {c}=this.#store.task(request.case_id,request.task_id),result=this.#store.result(request.case_id,request.task_id);need(result,'NOT_EXECUTED');
         return selectKnowledge(this.#profile,result.native_payload,c,request.selection||{});
@@ -99,6 +103,24 @@ export class ReviewSession {
       default:need(false,'UNKNOWN_OPERATION');
     }
   }
+}
+export function readingPacket(c,t,payload,profile) {
+  let facts;
+  if(t.method==='bazi')facts=Object.values(payload.checks_by_chart).map((chart,i)=>({candidate:'candidate-'+(i+1),chart:clone(chart)}));
+  else if(t.method==='meihua')facts={result:clone(payload.result)};
+  else facts=payload.candidates.groups.map((group,i)=>({chart:'chart-'+(i+1),candidate_count:group.candidate_ids.length,
+    origin:{palaces:clone(group.facts.origin.palaces),relations:clone(group.facts.origin.relations)},
+    ...(c.analysis_scope==='annual_cycle'?{yearly:clone(group.facts.yearly)}:{}),
+    ...(['annual_cycle','multi_year_stage'].includes(c.analysis_scope)?{decadal:clone(group.facts.decadal)}:{})}));
+  return {schema:'metaphysics.reading-packet.v1',method:t.method,rule_profile:profile.rule_profile,
+    question:c.question,criteria:c.criteria,window:clone(c.window),analysis_scope:c.analysis_scope,
+    domain:t.method_inputs.interpretation?.domain??null,
+    source:{kind:'imported_calculation',verification:'not_verified_by_receiving_chat',native_schema:profile.native_schema,
+      time_basis:payload.source?.time_basis??payload.case?.castTime?.timeBasis??(['resolved','candidate_set'].includes(payload.evidence?.time_basis?.resolution_status)?'true_solar':'unknown'),
+      time_declaration:payload.source?.time_provenance?{birth:payload.source.time_provenance.birth.verification_status,target:payload.source.time_provenance.target.verification_status}:payload.evidence?.time_basis?.verification_status??null,
+      ...(payload.engine?{engine:{name:payload.engine.name,version:payload.engine.version}}:{})},facts,
+    limitations:['Importing this packet does not execute or independently verify the calculation.',
+      'Subject labels and raw birth/location records are excluded. Review question and criteria for personal information before sharing.']};
 }
 export function cliOptions(argv) {
   const opts={once:false};for(let i=0;i<argv.length;i++) {

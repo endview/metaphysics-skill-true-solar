@@ -60,7 +60,7 @@ function validateTiming(claim,c,t) {
 }
 export function finalizeResult({c,t,result,record,profile,draft,knowledge_cards,store}) {
   const binding=bindingFor(c,t);need(plain(draft),'INVALID_DRAFT');
-  need(Object.keys(draft).every(k=>['binding','status','claims'].includes(k)),'UNKNOWN_DRAFT_FIELD');
+  need(Object.keys(draft).every(k=>['binding','status','claims','answer'].includes(k)),'UNKNOWN_DRAFT_FIELD');
   need(digest(draft.binding)===digest(binding),'BINDING_MISMATCH');
   need(childStatuses.includes(draft.status),'INVALID_CHILD_STATUS');
   need(Array.isArray(draft.claims),'CLAIMS_REQUIRED');
@@ -111,6 +111,10 @@ export function finalizeResult({c,t,result,record,profile,draft,knowledge_cards,
     validateTiming(claim,c,t);
     if(claim.timing?.type==='count')need(pointer(result.native_payload,t.method_inputs.timing_profile.count_basis_ref)===claim.timing.count,'COUNT_BASIS_MISMATCH');
   }
+  // Validate the answer after its claims: a headline cannot bypass evidence checks.
+  const interpreted=profile.require_answer && draft.status==='ok' && !['structural_review','calculation_review'].includes(c.analysis_scope);
+  if(interpreted)need(plain(draft.answer),'ANSWER_REQUIRED');
+  if(draft.answer!==undefined)validateAnswer(draft.answer,claims);
   const child=profile.buildChild({status:draft.status,claims,payload:clone(result.native_payload),binding,facts,c:clone(c),t:clone(t)});
   const errors=profile.validateChild(child);need(Array.isArray(errors)&&errors.length===0,'CHILD_CONTRACT_INVALID');
   need(digest(child.method_payload)===record.output_digest,'CHILD_PAYLOAD_CHANGED');
@@ -122,6 +126,30 @@ export function finalizeResult({c,t,result,record,profile,draft,knowledge_cards,
       structural_checks:['G1','G2','G3','G4','G5-structural','G6-facts'],
       semantic_review:'not_performed',production_accepted:false},
     claim_provenance:claims.map(x=>({claim_id:x.claim_id,nature:x.nature,knowledge_card_refs:clone(x.knowledge_card_refs??[]),evidence_refs:clone(x.evidence_refs??[]),timing:clone(x.timing??null),goal_ref:x.goal_ref??null,counter_reading:x.counter_reading??null})),
+    ...(draft.answer?{answer:clone(draft.answer)}:{}),
     child_result:child,fact_block:facts.map(f=>f.rendered).join('\n')};
   return bundle;
+}
+
+export function validateAnswer(answer,claims) {
+  need(plain(answer)&&Object.keys(answer).every(k=>['primary_claim_id','counter_reading','change_conditions','next_step_claim_id','tendency'].includes(k)),'ANSWER_FIELDS');
+  const primary=claims.find(x=>x.claim_id===answer.primary_claim_id);
+  need(primary?.nature==='traditional_interpretation','ANSWER_PRIMARY_CLAIM');
+  need(['supportive','cautionary','mixed','neutral','unknown'].includes(primary.direction),'ANSWER_DIRECTION');
+  text(answer.counter_reading,'answer.counter_reading',4096);
+  need(Array.isArray(answer.change_conditions)&&answer.change_conditions.length>0&&answer.change_conditions.length<=8,'ANSWER_CHANGE_CONDITIONS');
+  for(const value of answer.change_conditions)text(value,'answer.change_condition',4096);
+  need(Object.hasOwn(answer,'next_step_claim_id'),'ANSWER_NEXT_STEP');
+  if(answer.next_step_claim_id!==null)need(claims.some(x=>x.claim_id===answer.next_step_claim_id&&x.nature==='action_recommendation'),'ANSWER_NEXT_STEP');
+  const strings=[answer.counter_reading,...answer.change_conditions];
+  if(answer.tendency!==undefined) {
+    const s=answer.tendency;
+    need(plain(s)&&Object.keys(s).every(k=>['score','reason','adjacent_reason'].includes(k)),'TENDENCY_FIELDS');
+    need(s.score===null||Number.isInteger(s.score)&&Math.abs(s.score)<=2,'TENDENCY_SCORE');
+    text(s.reason,'tendency.reason',4096);text(s.adjacent_reason,'tendency.adjacent_reason',4096);
+    const allowed={supportive:[1,2],cautionary:[-1,-2],mixed:[0],neutral:[0],unknown:[null]};
+    need(s.score===null||allowed[primary.direction].includes(s.score),'TENDENCY_DIRECTION');
+    strings.push(s.reason,s.adjacent_reason);
+  }
+  need(!strings.some(value=>riskPatterns.some(re=>re.test(value))),'SEMANTIC_RISK_FLAG');
 }

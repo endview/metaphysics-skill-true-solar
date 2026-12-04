@@ -7,12 +7,10 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-TAG = 'v1.1'
-BASELINE = '456100131d7f0492df9ac1d515d614d37515f9da'
+TAG = 'v1.2'
 SKILLS = ('metaphysics', 'analyze-bazi', 'analyze-ziwei', 'cast-meihua')
 
 
@@ -31,7 +29,7 @@ def checksums(directory, name):
 
 
 def build(output):
-    if json.loads((ROOT / 'package.json').read_text())['version'] != '1.1.0':
+    if json.loads((ROOT / 'package.json').read_text())['version'] != '1.2.0':
         raise SystemExit('Update the release target and notes for the new version')
     if output == ROOT or output.is_relative_to(ROOT):
         raise SystemExit('Release output must be outside the source tree')
@@ -60,7 +58,12 @@ def build(output):
     with zipfile.ZipFile(output / f'metaphysics-skills-{TAG}.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
         for name in SKILLS:
             archive.write(ROOT / 'dist' / name / 'skill.zip', name + '/skill.zip')
-        archive.writestr('README.txt', 'v1.1\nExtract this container, then import each <skill-name>/skill.zip separately.\n')
+        archive.writestr('README.txt', 'v1.2\nExtract this container, then import each <skill-name>/skill.zip separately.\n')
+    run('node', 'tooling/build-web.mjs', '--check')
+    with zipfile.ZipFile(output / f'metaphysics-web-{TAG}.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
+        for p in sorted((ROOT / 'web').iterdir()):
+            if p.is_file():
+                archive.write(p, p.name)
     checksums(output, f'SHA256SUMS-{TAG}.txt')
     for p in output.glob('*.zip'):
         with zipfile.ZipFile(p) as archive:
@@ -77,37 +80,20 @@ def publish(output):
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     if gh_json('api', f'repos/{repo}/git/ref/heads/main')['object']['sha'] != commit:
         raise SystemExit('Refusing to publish a commit that is not current main')
-    if gh_json('api', f'repos/{repo}/git/ref/tags/v1.0')['object']['sha'] != BASELINE:
-        raise SystemExit('The v1.0 tag no longer identifies the expected original source')
     refs = gh_json('api', f'repos/{repo}/git/matching-refs/tags/{TAG}')
     for ref in refs:
         if ref['ref'] == f'refs/tags/{TAG}' and ref['object']['sha'] != commit:
-            raise SystemExit('Refusing to reuse a v1.1 tag that points to a different commit')
+            raise SystemExit('Refusing to reuse a tag that points to a different commit')
     releases = gh_json('api', f'repos/{repo}/releases?per_page=100')
     existing = next((r for r in releases if r['tag_name'] == TAG), None)
     if existing:
         tagged = gh_json('api', f'repos/{repo}/git/ref/tags/{TAG}')['object']['sha']
         if tagged != commit:
-            raise SystemExit('Refusing to replace v1.1 from a different commit')
+            raise SystemExit('Refusing to replace a release from a different commit')
         if not existing['draft']:
-            print('v1.1 is already published from this commit; keeping its assets intact.')
+            print('This version is already published from this commit; keeping its assets intact.')
             return
-        raise SystemExit('An existing v1.1 draft requires inspection before continuing')
-    baseline = next(r for r in releases if r['tag_name'] == 'v1.0')
-    with tempfile.TemporaryDirectory(prefix='v1.0-description-') as temp:
-        old = Path(temp)
-        run('gh', 'release', 'download', 'v1.0', '--dir', str(old))
-        # Verify original code assets before regenerating checksums for the description.
-        for asset in baseline['assets']:
-            if asset['name'].endswith('.zip'):
-                actual = 'sha256:' + hashlib.sha256((old / asset['name']).read_bytes()).hexdigest()
-                if actual != asset['digest']:
-                    raise SystemExit('Original v1.0 asset digest mismatch')
-        notes = old / 'RELEASE-NOTES-v1.0.md'
-        shutil.copyfile(ROOT / 'docs/releases/v1.0.md', notes)
-        checksums(old, 'SHA256SUMS-v1.0.txt')
-        run('gh', 'release', 'edit', 'v1.0', '--title', 'v1.0', '--notes-file', str(notes))
-        run('gh', 'release', 'upload', 'v1.0', str(notes), str(old / 'SHA256SUMS-v1.0.txt'), '--clobber')
+        raise SystemExit('An existing draft requires inspection before continuing')
     # Create a draft first so downloads are complete before becoming visible.
     run('gh', 'release', 'create', TAG, '--target', commit, '--title', TAG,
         '--notes-file', str(output / f'RELEASE-NOTES-{TAG}.md'), '--draft',

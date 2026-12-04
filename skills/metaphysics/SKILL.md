@@ -6,6 +6,8 @@ description: 统一编排明确的玄学请求，选择最少适用方法，绑�
 
 仅在明确玄学请求、未指定方法而需要选法、或用户要求多方法时使用。普通职业、关系或生活建议不自动触发。
 
+先按[当前能力](references/web-reading.md)选择执行或导入读盘。网页没有工具时只汇总已提供的方法资料，明确缺失分支，不冒称独立排盘和隔离验证。无论哪种入口，都按[回答要求](references/answer-guide.md)先回答原问题，再说明方法分歧与限制。
+
 读取[能力登记](references/capability-registry.md)与[方法登记](references/method-registry.md)。正式编排读取[method-v5 契约](references/orchestration-contract.md)。四个 Skill 职责不变，主路由不复制或执行三个方法的算法，也不从原生载荷重新推导术数结论。
 
 ## 运行

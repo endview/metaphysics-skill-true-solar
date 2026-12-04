@@ -11,6 +11,8 @@
 | 多方法本地分派 | 已实现 | 缺独立模型上下文时 partial / blocked_isolation |
 | Windows / macOS / Linux / Node 22.16.0 | 发布流水线验证 | 以对应提交的三个 Actions 作业及报告为准，不代表产品认证 |
 | 其他 Node 版本 | 非锁定复现环境 | 不作为发布验收依据 |
+| Codex / Claude Code / Antigravity / DSH / WorkBuddy 安装路径 | 按公开仓库资料整理 | 见 installation.md；不代表逐产品实测认证。 |
+| 无执行工具的 AI 网页读盘 | 提供单文件规则和导入协议 | 仅消费已有盘面；不宣称本轮排盘、来源核验或本地事件锁。 |
 | ChatGPT / Codex / Atlas 产品安装 | 未验证 | 包格式检查不等于产品安装 |
 | 真实语言模型行为矩阵 | 未运行 | 需要宿主适配器、独立评审和运行轨迹 |
 | 外部太阳时转换 provider | 未配置 | 有接口，无近似算法或虚假核验 |

@@ -13,9 +13,25 @@ for(const [method,name] of [['bazi','analyze-bazi'],['ziwei','analyze-ziwei'],['
  const {createProfile}=await import('./skills/'+name+'/scripts/profile.mjs');const session=new ReviewSession(await createProfile());
  const result=await session.review(method==='ziwei'?ziweiReview():reviewInput(method));
  samples.push(['metaphysics.case.v1',result.case_snapshot],['metaphysics.execution-record.v1',result.execution_record],['metaphysics.execution-bundle.v1',result.bundle],['metaphysics.standard-child.v1',result.bundle.child_result]);
+ const interpreted=method==='ziwei'?ziweiReview():reviewInput(method);interpreted.analysis_scope=method==='meihua'?'symbolic_event':'traditional_structure';
+ if(method==='ziwei')interpreted.method_inputs.interpretation={domain:'career'};
+ const subject_ref=session.store.registerSubject('Synthetic interpretation'),event_ref=session.store.registerEvent(subject_ref,'Synthetic',{reason:'Independent schema fixture'});
+ const c=session.open({...interpreted,subject_ref,event_ref,proposition_id:'schema-interpretation'}),task_id=c.tasks[0].task_id;
+ await session.handle({op:'compute',case_id:c.case_id,task_id});
+ const d=session.factDraft(c.case_id,task_id),knowledge=await session.handle({op:'knowledge',case_id:c.case_id,task_id}),card=knowledge.cards[0];
+ d.claims.push({claim_id:'schema-reading',nature:'traditional_interpretation',binding:d.binding,text:'Synthetic schema example only.',direction:'mixed',basis_refs:card.fact_requirements,knowledge_card_refs:[card.card_id+'@'+card.version]});
+ d.answer={primary_claim_id:'schema-reading',counter_reading:'Synthetic contrary evidence.',change_conditions:['Another candidate changes this fixture.'],next_step_claim_id:null,tendency:{score:0,reason:'Synthetic balanced fixture',adjacent_reason:'No direction in this fixture'}};
+ const interpretedBundle=await session.handle({op:'finalize',case_id:c.case_id,task_id,draft:d});
+ samples.push(['metaphysics.interpretation-draft.v1',d],['metaphysics.execution-bundle.v1',interpretedBundle]);
 }
 const host=new LocalRouteHost({bazi:process.cwd()+'/skills/analyze-bazi'}),router=new RouterV5(host),r={request_id:'schema-test',subject_ref:'s',event_ref:'e',proposition_id:'p',question:'Synthetic review',criteria:'Structural only',methods:['bazi'],inputs:{bazi:reviewInput('bazi')}};
 const plan=router.plan(r),out=await router.run(r);samples.push(['metaphysics.route-plan.v4',plan],['metaphysics.adapter-task.v4',plan.tasks[0]],['metaphysics.route-output.v5',out],['metaphysics.adapter-result.v4',out.results[0]]);
+const input=reviewInput('bazi');input.analysis_scope='traditional_structure';
+const routed=new RouterV5(host),req={...r,request_id:'schema-interpreted-route',event_ref:'interpreted-event',inputs:{bazi:input}};
+const first=await routed.run(req),{context}=routed.branchContext(first.route_id,'bazi'),draft=context.facts,card=context.knowledge.cards[0];
+draft.claims.push({claim_id:'routed-reading',nature:'traditional_interpretation',binding:draft.binding,text:'Synthetic routed schema example.',direction:'unknown',basis_refs:card.fact_requirements,knowledge_card_refs:[card.card_id+'@'+card.version]});
+draft.answer={primary_claim_id:'routed-reading',counter_reading:'Synthetic alternative.',change_conditions:['More fixture evidence is needed.'],next_step_claim_id:null};
+const final=await routed.finalizeBranch(first.route_id,'bazi',draft);samples.push(['metaphysics.route-output.v5',final],['metaphysics.adapter-result.v4',final.results[0]]);
 console.log(JSON.stringify(samples));
 """
 samples=json.loads(subprocess.check_output(['node','--input-type=module','-e',script],cwd=root,text=True))
